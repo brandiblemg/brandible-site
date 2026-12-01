@@ -1,0 +1,42 @@
+{
+  "source_post_path": "Brandible/blogs/posts/2026-12-01-is-social-media-management-worth-it.md",
+  "slug": "is-social-media-management-worth-it",
+  "visual_brief": {
+    "thesis": "Outsourcing social media trades chaotic manual daily effort for an organized, automated publishing system that runs smoothly on schedule.",
+    "subject": "A matte dark mechanical sequential tray device resting on a clean workbench, featuring a series of precision acrylic slots where a single active tile glows with warm internal orange light to represent a smooth content queue.",
+    "composition": "Centered studio still-life focus on the mechanical sequence tray object. Soft, shallow depth of field with generous dark space framing the object on all sides.",
+    "mood": "Quiet, precise, organized, tactile, serene.",
+    "avoid": [
+      "text",
+      "words",
+      "letters",
+      "logos",
+      "Brandible logo",
+      "social media icons",
+      "like buttons",
+      "hearts",
+      "phone screens",
+      "fake UI",
+      "laptops",
+      "handshake",
+      "people",
+      "faces",
+      "cluttered office desk"
+    ],
+    "color_notes": "Deep dark navy background environment (#060D1F), subtle electric blue structural rim light (#2563EB), warm glowing orange accent (#F97316) inside the active queue slot, cool cloud white diffuse top light (#F5F7FA).",
+    "center_safe": "The central sequence device is strictly positioned within the middle 60% of the frame both horizontally and vertically, surrounded by negative navy space to prevent clipping during 16:10 cropping."
+  },
+  "final_generation_prompt": "Create one original Brandible blog featured image.\nQuiet tactile still-life. Slightly 3D physical objects. Matte materials. Soft directional light.\nNavy field (#0A1633 / #060D1F) with orange accent (#F97316). Electric blue only sparingly.\nNo typography. No logos. No fake UI. No stock photography tropes.\nGenerate as a 2K 16:9 landscape. Important subject stays in the center 70% horizontally and vertically, with breathing room on every edge, because the image will later be cropped to 16:10.\nThesis: Outsourcing social media trades chaotic manual daily effort for an organized, automated publishing system that runs smoothly on schedule.\nSubject: A matte dark mechanical sequential tray device resting on a clean workbench, featuring a series of precision acrylic slots where a single active tile glows with warm internal orange light to represent a smooth content queue.\nComposition: Centered studio still-life focus on the mechanical sequence tray object. Soft, shallow depth of field with generous dark space framing the object on all sides.\nMood: Quiet, precise, organized, tactile, serene.\nColor: Deep dark navy background environment (#060D1F), subtle electric blue structural rim light (#2563EB), warm glowing orange accent (#F97316) inside the active queue slot, cool cloud white diffuse top light (#F5F7FA).\nCenter-safe: The central sequence device is strictly positioned within the middle 60% of the frame both horizontally and vertically, surrounded by negative navy space to prevent clipping during 16:10 cropping.\nDo not appear:\n- readable text, headlines, captions, watermarks, or typography\n- Brandible logo, wordmark, or letter B\n- fake Google, Meta, Ads, or Search UI and readable screenshots\n- generic corporate stock: handshakes, laptops on white desks, smiling teams\n- cyberpunk, cartoon, or glossy AI-glass people\n- text\n- words\n- letters\n- logos\n- Brandible logo\n- social media icons\n- like buttons\n- hearts\n- phone screens\n- fake UI\n- laptops\n- handshake\n- people\n- faces\n- cluttered office desk\nOutput the image only. Do not render words in the picture.",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-image",
+  "generated_at": "2026-12-01T14:04:10.097Z",
+  "generation_mode": "new",
+  "regeneration_notes": null,
+  "final_dimensions": {
+    "width": 1920,
+    "height": 1200
+  },
+  "final_byte_size": 28848,
+  "final_image_path": "Brandible/assets/blog-images/is-social-media-management-worth-it.webp",
+  "licensing": "Original AI-generated imagery created under the provider's API terms, with generation provenance recorded."
+}
