@@ -1,0 +1,84 @@
+{
+  "post": "2026-12-01-is-social-media-management-worth-it.md",
+  "topic_id": "11",
+  "generated_at": "2026-12-01T14:03:42.002Z",
+  "facts_last_verified": "2026-12-01",
+  "research": {
+    "needed": false,
+    "skipped_reason": "Topic does not require outside facts. Use first-party facts, opinion, and hypotheticals only.",
+    "queries": [],
+    "retrieved_at": "2026-12-01T14:02:37.532Z"
+  },
+  "sources": [],
+  "allowed_claims": [],
+  "claim_tokens_used": [],
+  "approved_first_party_numbers": {
+    "money": [
+      0.19,
+      4.02,
+      400,
+      500,
+      600,
+      750,
+      1500,
+      2000,
+      5000,
+      10000
+    ],
+    "percents": [
+      15,
+      95
+    ],
+    "counts": [
+      2,
+      12,
+      13,
+      37,
+      74,
+      250,
+      968,
+      1963,
+      72309
+    ],
+    "timelines": [
+      "2–4 weeks",
+      "30 days"
+    ]
+  },
+  "claims": [
+    {
+      "claim": "Brandible's media management retainers start at $400/month and can run to $1,500 or more depending on posting frequency, platforms, and scope.",
+      "kind": "first_party"
+    },
+    {
+      "claim": "Brandible's typical managed plan covers up to 12 posts a month across two platforms when that is the scoped plan.",
+      "kind": "first_party"
+    },
+    {
+      "claim": "Sporadic, inconsistent social posting by an untrained internal person often fails to build a recognizable brand presence over time.",
+      "kind": "opinion"
+    },
+    {
+      "claim": "A managed social presence keeps an existing audience warm and helps referrals follow through rather than go quiet.",
+      "kind": "opinion"
+    },
+    {
+      "claim": "For many local service businesses, two to three well-designed posts a week with a consistent visual standard builds a stronger presence than daily posting with no coherent message.",
+      "kind": "opinion"
+    },
+    {
+      "claim": "If a business's website, Google presence, or lead follow-up systems are not working, fixing those will typically have more impact on phone volume than adding consistent social posts.",
+      "kind": "opinion"
+    },
+    {
+      "claim": "A local business owner who genuinely enjoys posting and does it regularly on a consistent schedule may not need a social media management retainer.",
+      "kind": "hypothetical"
+    },
+    {
+      "claim": "A stranger landing on a business social profile that hasn't posted consistently may not be able to tell if the business is still active or credible.",
+      "kind": "hypothetical"
+    }
+  ],
+  "repairs": [],
+  "internal_links_catalog_note": "Internal URLs in the article must come from the approved catalog of live posts, services, and core pages."
+}
