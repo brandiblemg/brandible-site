@@ -1,5 +1,5 @@
 {
-  "last_verified": "2026-08-31",
+  "last_verified": "2026-12-01",
   "company": {
     "name": "Brandible",
     "legal_name": "Brandible Marketing Group",
@@ -8,7 +8,7 @@
     "contracts": "No long contracts. Month-to-month agreements with 30 days’ notice.",
     "author_default": "Brandible Team"
   },
-  "amounts": [400, 500, 600, 750, 1500, 2000, 3500, 5000, 10000],
+  "amounts": [400, 500, 600, 750, 1500, 2000, 5000, 10000],
   "services": {
     "web-design": {
       "name": "Web Design & Development",
