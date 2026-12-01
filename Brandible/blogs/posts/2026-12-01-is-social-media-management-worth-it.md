@@ -1,5 +1,5 @@
 ---
-draft: true
+draft: false
 title: "Is Paying for Social Media Management Worth It?"
 slug: "is-social-media-management-worth-it"
 date: 2026-12-01T14:03:42.001Z
@@ -9,7 +9,7 @@ meta_description: "Weighing the cost of outsourcing social media management? Her
 excerpt: "Posting at 11 pm and still not sure it's doing anything? This breaks down what you actually get from a social media management retainer, what it costs, and when it's honestly not worth it."
 category: "Social Media"
 featured_image: /assets/blog-images/is-social-media-management-worth-it.webp
-featured_image_alt: "A matte dark mechanical sequential tray device resting on a clean workbench."
+featured_image_alt: "A matte dark tray of slots on a pale surface, with one tile glowing orange."
 ---
 
 The question isn't whether social media matters. If you've been running a local business for more than a few years, you already know the answer to that one.
