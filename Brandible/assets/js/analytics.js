@@ -11,6 +11,8 @@
 
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    // Consent already passed. Expose gtag so form code can send events.
+    window.gtag = gtag;
     gtag('js', new Date());
     gtag('config', 'G-3E7RE31WYB');
   }

@@ -68,6 +68,19 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ===========================
+   * GA4 lead conversion
+   * Fires only after Netlify accepts the submit. No personal data.
+   * No-ops when analytics.js has not loaded gtag (consent off).
+   * =========================== */
+  function trackGenerateLead(form) {
+    if (typeof gtag !== 'function') return;
+    gtag('event', 'generate_lead', {
+      form_id: (form && (form.id || form.getAttribute('name'))) || location.pathname,
+      form_location: location.pathname
+    });
+  }
+
+  /* ===========================
    * Contact form -> Netlify (AJAX) + inline validation
    * =========================== */
   const form = document.getElementById('contactForm');
@@ -193,6 +206,7 @@ document.addEventListener('DOMContentLoaded', () => {
           if (!res.ok) throw new Error('Form submission failed');
         });
 
+        trackGenerateLead(form);
         // Success UX
         toggleModal(true);
         form.reset();
@@ -621,6 +635,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!response.ok) {
           throw new Error('Failed to submit booking');
         }
+
+        trackGenerateLead(form);
 
         // Success! Store booked slot locally (optional)
         const key = `${dateStr}-${selectedTime}`;
