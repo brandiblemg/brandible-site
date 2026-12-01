@@ -9,7 +9,7 @@ meta_description: "Weighing the cost of outsourcing social media management? Her
 excerpt: "Posting at 11 pm and still not sure it's doing anything? This breaks down what you actually get from a social media management retainer, what it costs, and when it's honestly not worth it."
 category: "Social Media"
 featured_image: /assets/blog-images/is-social-media-management-worth-it.webp
-featured_image_alt: "A matte dark tray of slots on a pale surface, with one tile glowing orange."
+featured_image_alt: "A stylized dark navy smartphone standing on a dark studio surface, its screen a grid of rounded tiles with one glowing orange, beside a small stack of navy tiles."
 ---
 
 The question isn't whether social media matters. If you've been running a local business for more than a few years, you already know the answer to that one.
