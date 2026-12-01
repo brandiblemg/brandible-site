@@ -42,7 +42,7 @@ None of that means the client is "the problem." It just means a website needs in
 
 ## Three things that can stall a website project
 
-**Copy.** Copy is easy to underestimate. You need clear, specific language about what you do, who you help, and why someone should choose you. Rough notes are fine if they give us something to work from. If the message itself still needs to be figured out, build time for that into the project.
+**Copy.** Copy is easy to underestimate. You need clear, specific language about what you do, who you help, and why someone should choose you. Rough notes are fine if they give us something to work from. If the message itself still needs to be figured out, build time for that into the project. [What the homepage has to say right away](/blogs/homepage-first-impression/) is the short version of that message.
 
 **Photos.** If the site needs project photos, team shots, product images, or pictures of your space, start gathering them before kickoff. If your photographer isn't available until the build is already underway, the timeline may need to move with them.
 

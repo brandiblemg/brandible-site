@@ -66,4 +66,4 @@ For local service searches, the profile is often the first impression. If it's t
 
 The businesses that show up consistently in local searches tend to have both working. Complete profile, real photos, active reviews, and a site that's ready when someone clicks through to learn more.
 
-If you want help getting the profile right alongside a broader local search strategy, that's part of what Brandible's [digital marketing work](/services/digital-marketing/) covers. If you already handle this in-house and just needed a clearer checklist, this post is it. Either way, the profile is worth the hour it takes to finish.
+If you searched your service and your town and the business still isn't there, [start with what to fix first](/blogs/why-your-business-isnt-showing-up-on-google/). If you want help getting the profile right alongside a broader local search strategy, that's part of what Brandible's [digital marketing work](/services/digital-marketing/) covers. If you already handle this in-house and just needed a clearer checklist, this post is it. Either way, the profile is worth the hour it takes to finish.

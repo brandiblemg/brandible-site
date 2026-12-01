@@ -64,7 +64,7 @@ If you want to see how Brandible has approached this in practice, [the portfolio
 
 The businesses that get burned by both ads and SEO usually share one problem: they bought the tactic before the foundation was ready.
 
-Ads running to a slow site with no clear call to action will underperform. SEO on a site that hasn't given Google anything useful to index will stall. Neither channel saves a confusing or half-built web presence.
+Ads running to a slow site with no clear call to action will underperform. SEO on a site that hasn't given Google anything useful to index will stall. Neither channel saves a confusing or half-built web presence. If the open question is what the ads themselves cost, [what Google Ads really cost a small business](/blogs/what-google-ads-cost-small-business/) breaks that down.
 
 Fix the foundation. Then decide how fast you want to grow and how much you're willing to spend to get there.
 

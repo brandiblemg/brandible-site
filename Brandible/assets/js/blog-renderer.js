@@ -253,7 +253,7 @@ function createPostCard(post) {
   const imgAlt = escapeHtml(post.featured_image_alt || (post.title ? `Featured image for ${post.title}` : 'Blog post featured image'));
   const thumb = post.featured_image
     ? `<a href="/blogs/${post.slug}/" class="blog-list-thumb" tabindex="-1" aria-hidden="true">
-        <img src="${escapeHtml(post.featured_image)}" alt="" loading="lazy" decoding="async" width="320" height="200" />
+        <img src="${escapeHtml(post.featured_image)}" alt="${imgAlt}" loading="lazy" decoding="async" width="320" height="200" />
       </a>`
     : `<a href="/blogs/${post.slug}/" class="blog-list-thumb blog-list-thumb--fallback" tabindex="-1" aria-hidden="true">
         <span>${category || 'Blog'}</span>

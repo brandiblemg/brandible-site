@@ -5,15 +5,10 @@ slug: homepage-first-impression
 date: 2026-09-08T17:41:43.611Z
 author: Brandible Team
 meta_title: What Your Homepage Needs to Say Right Away
-meta_description: If a visitor can't quickly tell what you do, who you help, and
-  how to get started, you risk losing them. Here's how to put your homepage to
-  the test.
+meta_description: "If a visitor can't quickly tell what you do, who you help, and how to get started, you risk losing them. Here's how to put your homepage to the test."
 featured_image: /assets/blog-images/homepage-first-impression.webp
-featured_image_alt: Dark navy display panel with an orange light representing a
-  website's first impression.
-excerpt: A homepage that looks fine but doesn't answer the right questions fast
-  enough is costing you calls. Here's a simple way to audit what yours is
-  actually saying.
+featured_image_alt: "Dark navy display panel with an orange light representing a website's first impression."
+excerpt: "A homepage that looks fine but doesn't answer the right questions fast enough is costing you calls. Here's a simple way to audit what yours is actually saying."
 category: Web Design
 ---
 Someone lands on your homepage. They didn't call you, they didn't get a referral yet, they're just checking. They want to know if you're worth a few more minutes of their time.
@@ -94,7 +89,7 @@ If your homepage was built in a template that puts the menu in the wrong place, 
 
 If you've already tried fixing the words and the phone still doesn't ring, the problem might be below the surface: load time, mobile layout, a form that doesn't submit correctly, or navigation that makes it hard to find a service page.
 
-That's when a rebuild, not a refresh, is the conversation worth having.
+That's when a rebuild, not a refresh, is the conversation worth having. [How to tell those two apart](/blogs/website-redesign-vs-rebuild/) is the decision, before anyone quotes a project.
 
 Brandible's web design work starts at diagnosing what the site is actually doing. If what you need is a custom site, our projects typically run $2,000 to $10,000+. That's our range, based on scope. If all you need is a basic DIY site, you may not need us. If you need a site built around your business, your customers, and your goals, that’s a different conversation. But if traffic is reaching the site and calls aren't happening, that's a solvable problem.
 

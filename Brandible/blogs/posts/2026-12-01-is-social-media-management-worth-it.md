@@ -12,7 +12,7 @@ featured_image: /assets/blog-images/is-social-media-management-worth-it.webp
 featured_image_alt: "A stylized dark navy smartphone standing on a dark studio surface, its screen a grid of rounded tiles with one glowing orange, beside a small stack of navy tiles."
 ---
 
-The question isn't whether social media matters. If you've been running a local business for more than a few years, you already know the answer to that one.
+The question isn't whether social media matters. If you've been running a local business for more than a few years, you already know the answer to that one. [Why it matters for a small business](/blogs/why-social-media-marketing-matters-for-small-businesses-brandible/) is a separate conversation from whether you should be the one posting.
 
 The real question is whether *you* should be the one doing it, and whether paying someone to handle it is money well spent.
 
