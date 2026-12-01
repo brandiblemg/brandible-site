@@ -102,7 +102,7 @@ If the answer to any of those is no, ask why. If it's a content problem, a redes
 
 When someone comes to us with an existing site, the first conversation isn't "rebuild or redesign." It's "what is this site supposed to do, and is it doing it?"
 
-A refresh makes sense if the structure is sound and the message needs work. A full rebuild makes sense when the site's limitations are costing the business real leads. Our custom sites typically run Brandible's $2,000 to $10,000+, depending on scope. That's our range, not a market average. Some projects are simpler. Stores and complex service sites with custom functionality land higher.
+A refresh makes sense if the structure is sound and the message needs work. A full rebuild makes sense when the site's limitations are costing the business real leads. If you go that way, [how long a website project actually takes](/blogs/how-long-does-a-website-take/) is the timeline question. Our custom sites typically run Brandible's $2,000 to $10,000+, depending on scope. That's our range, not a market average. Some projects are simpler. Stores and complex service sites with custom functionality land higher.
 
 The goal is never to sell the bigger project. It's to build something that doesn't need to be redone in two years.
 

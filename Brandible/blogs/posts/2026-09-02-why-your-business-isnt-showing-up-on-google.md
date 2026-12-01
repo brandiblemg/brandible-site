@@ -1,93 +1,115 @@
 ---
 draft: false
-title: "Why Your Business Isn't Showing Up on Google (and What to Fix First)"
+title: "Why Is My Business Not Showing Up on Google? What to Fix First"
 slug: "why-your-business-isnt-showing-up-on-google"
 date: 2026-09-02T00:19:15.067Z
+updated: 2026-12-01T12:00:00.000Z
 author: "Brandible Team"
-meta_title: "Why Your Business Isn't Showing Up on Google"
-meta_description: "You searched for your own business and didn't see it. Here's what's actually causing that, and what to fix first."
-excerpt: "You typed your service and your town into Google and your business wasn't there. Here's what to check first, before you spend money on the wrong fix."
+meta_title: "Why Is My Business Not Showing Up on Google? What to Fix First"
+meta_description: "Your business isn't in the results. Check your Google Business Profile, indexing, name-address-phone consistency, reviews, and on-page basics, in that order."
+excerpt: "You searched your service and your town and your business wasn't there. Work through Google Business Profile, indexing, NAP, reviews, and the page itself before you pay for a fix."
 category: "SEO"
 featured_image: /assets/blog-images/why-your-business-isnt-showing-up-on-google.webp
 featured_image_alt: "A sculptural, dark matte navy map pin object sitting unlit on a textured physical grid surface."
 ---
 
-You typed what you do and the name of your town into Google. Your competitors showed up. You didn't.
+You typed what you do and the name of your town into Google. A competitor showed up. You didn't.
 
-That's worth diagnosing before you spend money trying to fix it.
+That's a specific problem, and it has an order. Fix the foundation before you buy ads or rebuild the whole site.
 
-There isn't one reason a local business stays invisible. A few gaps usually sit together. The usual ones are fixable, and the work is not mysterious.
+[Local results are mainly based on relevance, distance, and popularity](https://support.google.com/business/answer/7091?hl=en). For a local business, that usually comes down to five things. Work through them in this order.
 
-## You Might Not Be Claiming the Right Ground
+## 1. Google Business Profile
 
-[Local results are mainly based on relevance, distance, and popularity](https://support.google.com/business/answer/7091?hl=en). Your Google Business Profile is a major part of how you show up in those local results on Maps and Search.
+This is the first check, not the fifth.
 
-[Only verified businesses can show their business info on Maps and Search](https://support.google.com/business/answer/145585?hl=en). If you haven't claimed and verified the profile, you're not in that set yet.
+Search your business name. If no profile appears, or the one that appears is unclaimed, start there. [Only verified businesses can show their business info on Maps and Search](https://support.google.com/business/answer/145585?hl=en).
 
-[Businesses with complete and accurate info are more likely to show up in local search results](https://support.google.com/business/answer/7091?hl=en). Wrong hours, an old address, or a half-empty listing can keep you off the searches that matter.
+If a profile exists, open it and read it like a stranger.
 
-This is the first check. Search your business name. If the profile is missing, unclaimed, or showing the wrong information, start there.
+The category should be the specific work you do. [Google's guidance is to pick a specific category from the list, not the broadest label that still feels true](https://support.google.com/business/answer/7249669?hl=en). A kitchen remodeler who is listed only as "Contractor" is harder to match to "kitchen remodeler near me." A nail salon listed as "Salon" has the same problem.
 
-## Your Profile Isn't Telling Google What You Do
+Then check the plain facts: hours, phone, website, service area, and photos. [Businesses with complete and accurate info are more likely to show up in local search results](https://support.google.com/business/answer/7091?hl=en). A profile that still shows last year's hours, or no photos of the work, is a half-finished listing.
 
-If the profile exists, the next question is whether it actually describes the business.
+The description is for what you do and who you help. Skip the promotion. [Keep it within 750 characters](https://support.google.com/business/answer/3039617?hl=en).
 
-The category you pick helps Google understand what kind of business you are and which searches you may match. Choose the specific option from the list, not the broadest label that still feels true.
+If you don't have a public storefront, don't invent one. Set the profile up as a service-area business and name the towns you actually serve.
 
-[Select a primary category that best describes your business. When you choose your category, select a specific category from the list that shows up. For example, instead of "Salon," choose "Nail salon."](https://support.google.com/business/answer/7249669?hl=en)
+## 2. Indexing and Search Console
 
-Same idea if you're a contractor: "Kitchen Remodeler" is more specific than a vague "Contractor" when that's the work.
+A Google Business Profile can be healthy while the website is invisible. Those are different systems.
 
-The description is for the business, not a sale. [Do not exceed 750 characters in the description field](https://support.google.com/business/answer/3039617?hl=en). Say what you do and who you help. Skip promotions and pricing.
+Search `site:yourdomain.com`, using your real domain. If Google has pages in its index, you'll see them. If the result is empty, the site may not be indexed yet.
 
-Keep hours, phone, address, and photos current.
+Then open Google Search Console and use URL Inspection on the homepage. Paste the exact URL. The report tells you whether that URL is on Google, and it is the place to request indexing after you fix a block. [Google's URL Inspection tool is the reference for that check](https://support.google.com/webmasters/answer/9012289?hl=en).
 
-## You Haven't Built Any Credibility Yet
+A few ordinary causes, before you assume a penalty:
 
-[More reviews and positive ratings can help your business's local ranking](https://support.google.com/business/answer/7091?hl=en). Links to your site sit in the same picture: signs that the business is real and known.
+- The page has a `noindex` tag left over from a redesign or a staging site.
+- The page isn't linked from the rest of the site, so Google never found it.
+- The homepage URL in the profile doesn't match the URL that actually loads. One has `www`, the other doesn't, or one still points at an old domain.
 
-If you have no reviews, or only old ones, that's a gap. [When you reply to customer reviews, it shows that you value their feedback](https://support.google.com/business/answer/7091?hl=en).
+If Search Console says the page is indexed and you still don't show up for "roofer Clinton," the site is in Google. It just isn't the result Google is choosing for that search. That's the next three items, not another indexing request.
 
-Focus on honest, recent reviews, and reply when customers leave them.
+## 3. NAP consistency
 
-We learned this running The Doorstep Detailer in Hunterdon County. Completing the profile, collecting real reviews, and matching the website to what people search for was the work. There was no ranking shortcut.
+NAP means name, address, and phone. The public version of those three should match everywhere a customer, or Google, might look: the website, the Google Business Profile, and any other directory you still control.
 
-## Your Website Might Be the Bottleneck
+Here's the version we see. The site footer says one phone number. The Google listing says a cell number from three years ago. Facebook still has a P.O. box the business left. A customer calls the wrong number. Google is looking at three slightly different businesses.
 
-The profile and the site have to tell the same story. If someone clicks through and can't tell what you do or where you work, the listing did the hard part for nothing.
+Pick the name, phone, and address or service area you want people to use. Put that same version on the site, on the profile, and on the listings you can edit. If you don't publish a street address, don't add one in one place and leave it off in another.
 
-A few things worth checking:
+## 4. Reviews
 
-- Does the site say what you do and where you do it? A roofing company in Flemington whose site never mentions Flemington is leaving the searcher guessing.
-- Is your name, address, and phone number the same on the site, the Google profile, and anywhere else you're listed? Mixed details confuse people.
-- Do you have real pages for the services you offer, or is everything crammed into one scrolling page?
+[More reviews and positive ratings can help a business's local ranking](https://support.google.com/business/answer/7091?hl=en). A profile with no reviews, or reviews that stop two years ago, looks inactive.
 
-If the site itself is the leak, that's [website work](/services/web-design/), not another listing tweak.
+Ask people you just finished a job for. Send the direct link. Don't script the star rating. Ask them to describe the work.
 
-## You Haven't Given It Enough Time
+[When you reply, it shows you read the feedback](https://support.google.com/business/answer/7091?hl=en). Reply to the good ones and the unhappy ones. Short and specific is enough.
 
-[Rankings for new businesses can take up to a month to appear in search results](https://support.google.com/business/answer/145585?hl=en). That's the wait after a new listing is verified.
+## 5. On-page basics
 
-[When you edit your business info, it updates the search results, and changes can take up to 3 days to appear](https://support.google.com/business/answer/145585?hl=en). If the profile already exists and you changed hours, address, or photos, use that shorter window before assuming nothing happened.
+The profile and the site have to tell the same story. If someone clicks through and the homepage says "Welcome to our family business" and never names the service or the town, the listing did the hard part for nothing.
 
-## What to Fix First
+Check these on the homepage and on the main service page:
 
-If you're not showing up, work through this in order:
+- The title and the first heading say what you do and where you do it. "Licensed roofing in Clinton and Flemington" is a headline. "Quality you can trust" is not.
+- The phone number on the page matches the Google profile.
+- Each main service has its own page, instead of one long scroll that tries to cover the whole company.
+- The towns you serve are written in normal sentences, not stuffed into a footer as a keyword list.
 
-**1. Claim and verify your Google Business Profile** if you haven't already. [To show your business on Search, Maps, and other Google services, you must add or claim your business then verify your Business Profile](https://support.google.com/business/answer/3039617?hl=en).
+If the page can't answer what you do, who you help, and how to start, the listing did its job and the page didn't. [What your homepage has to say in the first few seconds](/blogs/homepage-first-impression/) is the short test.
 
-**2. Fill in every field.** Categories, description, hours, phone, website, address. Complete and accurate is the baseline.
+## What to fix first
 
-**3. Add photos.** [You can show customers what you offer and tell the story of your business with photos and videos](https://support.google.com/business/answer/7091?hl=en). Real photos of the work, the space, or the team give someone something to trust.
+If you're not showing up, don't do all of this at once. Use this order:
 
-**4. Get your first reviews, or respond to the ones you have.** Focus on honest, recent reviews, and reply when customers leave them.
+1. Claim and verify the Google Business Profile, then finish the category, hours, phone, website, service area, and photos.
+2. Confirm the homepage is indexed in Search Console. Fix `noindex`, a broken URL, or a site Google hasn't seen.
+3. Make the business name, phone, and address or service area identical on the site, the profile, and the other listings you control.
+4. Ask for recent reviews and reply to the ones you have.
+5. Make the homepage and the main service page say the service and the town in plain language.
 
-**5. Look at your website.** If it doesn't name what you do and where you operate, fix that. If it's one page with no structure, that's worth addressing.
+[Changes to an existing profile can take up to 3 days to show](https://support.google.com/business/answer/145585?hl=en). [A newly verified business can take up to a month to appear](https://support.google.com/business/answer/145585?hl=en). Give the change its window before you assume nothing happened.
 
-None of this is fast. It isn't complicated either. Local visibility is buildable if the foundation is honest.
+For what SEO means when your customers search a service plus a town, [this is the local explanation](/blogs/what-is-seo-and-why-it-matters-for-your-business/).
 
----
+## FAQ
 
-If you want someone to look at your profile and your site together and tell you what's actually holding you back, that's a conversation worth having. Brandible's [digital marketing work](/services/digital-marketing/) includes local search, and we're straightforward about what's in scope and what it costs.
+### Why isn't my business showing up on Google?
 
-If you'd rather handle it yourself and just need a direction, the checklist above is a real starting point. Start there.
+Usually a few gaps sit together. The Google Business Profile is missing, unclaimed, or too vague. The website isn't indexed. The name, phone, or service area doesn't match across listings. There are no recent reviews. Or the page never says what you do and where you work. Check them in that order.
+
+### How do I tell if Google has indexed my website?
+
+Search `site:yourdomain.com` with your real domain. Then open Google Search Console and run URL Inspection on the homepage. That report tells you whether the URL is on Google.
+
+### Does my Google Business Profile matter if I already have a website?
+
+Yes, for local searches. The profile is what shows in Maps and the local results. The website is where someone goes after they want more. If the profile is thin, the site may never get the click.
+
+### What should I fix first if I'm not showing up?
+
+The Google Business Profile. Claim it, verify it, and finish the category, hours, phone, website, service area, and real photos. Then confirm the site is indexed. Don't start with ads.
+
+If you want someone to look at the profile and the site together, that's part of [Brandible's digital marketing work](/services/digital-marketing/). If you'd rather handle it yourself, the list above is the starting point.

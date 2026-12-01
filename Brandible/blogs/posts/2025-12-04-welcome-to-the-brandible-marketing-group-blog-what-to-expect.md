@@ -3,6 +3,7 @@ title: "Welcome to the Brandible Marketing Group Blog: What to Expect"
 date: 2025-12-04T17:00:00.000Z
 author: The Brandible Team
 featured_image: /assets/blog-images/welcomeblogcover.webp
+featured_image_alt: "Brandible Marketing Group wordmark on a pale background with soft color washes and a gradient bar."
 excerpt: Welcome to the Brandible blog. We share actionable marketing tips, web design and branding insights, and real-world advice to help your business grow. Here's what to expect from us.
 category: Marketing
 ---
@@ -19,13 +20,13 @@ Marketing changes quickly. Business owners are often pulled in many directions, 
 We will be posting regularly on a variety of topics, including:
 
 **Actionable marketing tips:**
-Clear and practical guidance that you can apply immediately. This includes topics such as SEO, content creation, social media, and digital advertising.
+Clear and practical guidance that you can apply immediately. This includes topics such as SEO, content creation, social media, and digital advertising. A useful starting point is [what SEO means for a local business](/blogs/what-is-seo-and-why-it-matters-for-your-business/).
 
 **Website and design insights:**
-Thoughts on clean design, user experience, and the principles we use when building websites for our clients.
+Thoughts on clean design, user experience, and the principles we use when [building websites](/services/web-design/).
 
 **Branding and identity:**
-Content focused on building trust, communicating clearly, and presenting your business in a professional and compelling way.
+Content focused on building trust, communicating clearly, and presenting your business in a professional and compelling way. One place to start is [the difference between a logo and a brand people can recognize](/blogs/logo-vs-brand-identity/).
 
 **Case studies and real examples:**
 Stories that highlight the challenges businesses face and how the right strategies can create meaningful improvements.

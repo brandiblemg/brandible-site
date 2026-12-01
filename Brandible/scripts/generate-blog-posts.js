@@ -18,12 +18,22 @@ function parseFrontmatter(content) {
   const frontmatterText = match[1];
   const body = match[2];
   const frontmatter = {};
-  
+  let currentKey = null;
+
   frontmatterText.split('\n').forEach(line => {
+    if (/^\s+\S/.test(line) && currentKey && typeof frontmatter[currentKey] === 'string') {
+      const extra = line.trim();
+      if (extra) {
+        frontmatter[currentKey] = `${frontmatter[currentKey]} ${extra}`.replace(/\s+/g, ' ').trim();
+      }
+      return;
+    }
+
     const colonIndex = line.indexOf(':');
     if (colonIndex > 0) {
       const key = line.substring(0, colonIndex).trim();
       let value = line.substring(colonIndex + 1).trim();
+      currentKey = key;
       
       // Remove quotes if present
       if ((value.startsWith('"') && value.endsWith('"')) || 
@@ -40,6 +50,8 @@ function parseFrontmatter(content) {
       else if (value === 'false') value = false;
 
       frontmatter[key] = value;
+    } else {
+      currentKey = null;
     }
   });
   
@@ -271,6 +283,63 @@ function buildBlogPostingSchema(frontmatter, body, postUrl, title, description, 
   }
 
   return schema;
+}
+
+function stripMarkdownInline(value) {
+  return String(value || '')
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+    .replace(/[*_`]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/** Visible "## FAQ" section (### question, following paragraphs) → FAQPage mainEntity. */
+function extractFaqItems(markdown) {
+  const lines = String(markdown || '').replace(/\r\n/g, '\n').split('\n');
+  let inFaq = false;
+  const items = [];
+  let current = null;
+
+  function flush() {
+    if (!current) return;
+    const answer = stripMarkdownInline(current.answer.join(' '));
+    const question = stripMarkdownInline(current.question);
+    if (question && answer) items.push({ question, answer });
+    current = null;
+  }
+
+  for (const line of lines) {
+    const heading = line.match(/^(#{2,3})\s+(.+?)\s*$/);
+    if (heading && heading[1] === '##') {
+      flush();
+      inFaq = /^faq\b/i.test(heading[2].trim());
+      continue;
+    }
+    if (!inFaq) continue;
+    if (heading && heading[1] === '###') {
+      flush();
+      current = { question: heading[2], answer: [] };
+      continue;
+    }
+    if (current && line.trim()) current.answer.push(line.trim());
+  }
+  flush();
+  return items;
+}
+
+function buildFaqPageSchema(items) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: items.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.answer
+      }
+    }))
+  };
 }
 
 // Get category color class
@@ -522,10 +591,15 @@ try {
         imageUrl
       );
       const blogPostingScript = `<script type="application/ld+json" data-schema="blog-posting">\n  ${JSON.stringify(blogPostingSchema, null, 2)}\n  </script>`;
+      const faqItems = extractFaqItems(body);
+      const faqScript = faqItems.length
+        ? `<script type="application/ld+json" data-schema="faq-page">\n  ${JSON.stringify(buildFaqPageSchema(faqItems), null, 2)}\n  </script>\n`
+        : '';
+
       if (!html.includes('<!-- INJECT_BLOG_POSTING_SCHEMA -->')) {
         console.warn(`⚠️  BlogPosting placeholder missing in template for ${mdFile}`);
       } else {
-        html = html.replace('  <!-- INJECT_BLOG_POSTING_SCHEMA -->\n', `  ${blogPostingScript}\n`);
+        html = html.replace('  <!-- INJECT_BLOG_POSTING_SCHEMA -->\n', `  ${blogPostingScript}\n  ${faqScript}`);
       }
 
       const topicClusterHtml = buildStaticTopicClusterHtml(frontmatter, slug, publishedPosts);

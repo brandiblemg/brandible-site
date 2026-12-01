@@ -74,7 +74,7 @@ That gap, between someone interested and someone booked, is what a website is bu
 
 None of this is an argument to abandon Facebook. If your Page is active, well-reviewed, and bringing in inquiries, that's real. Keep going.
 
-The point is that a strong Facebook Page and a working website do different jobs. One gets you found and recognized. The other gets you chosen. You need both sides of that, not one substituting for the other.
+The point is that a strong Facebook Page and a working website do different jobs. One gets you found and recognized. The other gets you chosen. You need both sides of that, not one substituting for the other. [Why the site still matters more than people expect](/blogs/why-your-business-website-matters-more-than-you-think/) is the website half of that.
 
 If your Page is working and your website isn't keeping up, or there's no website at all, the next step is clear.
 

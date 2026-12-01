@@ -97,7 +97,7 @@ That's the tool that actually solves the consistency problem.
 
 ## One More Thing
 
-If you get the brand right and your website still looks like it was built in 2017, the brand has nowhere useful to live. The two go together. A strong identity on a weak site still leaves people unsure whether to call.
+If you get the brand right and your website still looks like it was built in 2017, the brand has nowhere useful to live. The two go together. A strong identity on a weak site still leaves people unsure whether to call. [Why the site is where that decision happens](/blogs/why-your-business-website-matters-more-than-you-think/) is the other half of the same problem.
 
 That's not a reason to do nothing. It's a reason to pick a starting point and build from there, knowing that the work compounds.
 

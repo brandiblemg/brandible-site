@@ -68,7 +68,7 @@ For a lot of service businesses, the answer is simple: a widget that catches aft
 
 It's easy to look at a slow month and decide the ads aren't working, or the site needs to be redone, or you need to post more. Sometimes that's true.
 
-But if traffic is reaching you and the phone isn't converting, check the follow-up process before you change the marketing. You might be spending more to send leads into the same gap.
+But if traffic is reaching you and the phone isn't converting, check the follow-up process before you change the marketing. You might be spending more to send leads into the same gap. If the calls aren't the issue and the page is, [what the homepage has to say in the first few seconds](/blogs/homepage-first-impression/) is the check.
 
 A few questions worth asking:
 

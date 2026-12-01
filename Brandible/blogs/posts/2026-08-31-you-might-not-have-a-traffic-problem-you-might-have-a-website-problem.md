@@ -78,4 +78,4 @@ You may have both problems. Plenty of businesses are hard to find *and* have a w
 
 A site that works does the simple things well. It says what you do. It looks like a real business. It works on a phone. It puts the next step where someone would look for it.
 
-If traffic is reaching the site and inquiries still aren’t happening, that’s the problem Brandible’s web design and development service is built to solve. [See how we approach it](/services/web-design/).
+If traffic is reaching the site and inquiries still aren’t happening, that’s the problem Brandible’s web design and development service is built to solve. [See how we approach it](/services/web-design/). If the homepage is the leak, [what it has to say in the first few seconds](/blogs/homepage-first-impression/) is the check.

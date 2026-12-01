@@ -70,7 +70,7 @@ Tracking setup isn't glamorous, but it's the first thing Brandible looks at befo
 
 It's worth being clear about one thing: paying Google for ads has no effect on where your site ranks in organic search results. Google doesn't accept payment to rank a site higher or crawl it more frequently. [Source](https://developers.google.com/search/docs/fundamentals/how-search-works) Ads and organic results are separate systems.
 
-That matters because some businesses assume running ads builds their organic presence over time. It doesn't. If you stop spending, the ads stop. The organic work, which takes longer to build, is a different investment entirely. Both can make sense; they just answer different questions.
+That matters because some businesses assume running ads builds their organic presence over time. It doesn't. If you stop spending, the ads stop. The organic work, which takes longer to build, is a different investment entirely. Both can make sense; they just answer different questions. [What SEO means for a local business](/blogs/what-is-seo-and-why-it-matters-for-your-business/) is the search side of that.
 
 ## What Has to Be True Before More Budget Helps
 
