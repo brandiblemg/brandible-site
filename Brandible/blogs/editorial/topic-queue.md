@@ -1,10 +1,10 @@
 # Brandible 20-topic blog queue
 
-*Phase 0. Strategic queue for Brandible’s own site. Last updated: August 31, 2026.*
+*Phase 0. Strategic queue for Brandible’s own site. Last updated: December 1, 2026.*
 
 These topics are based on what Brandible **sells**, what the FAQs already prove buyers ask, and the problems local owners actually show up with. The four existing posts were used for voice, not as a topic list to extend.
 
-**Mix:** 12 commercial / problem-aware · 5 educational / strategic · 3 thought leadership.
+**Mix:** 12 commercial / problem-aware · 5 educational / strategic · 3 thought leadership. Topics 21 to 30 are the local Hunterdon County series (Dec 2026 on).
 
 **Status:** `queued` is eligible for automation. `hold` is skipped until a human changes it. Drafted and published occupancy comes from CMS posts and open automation PRs, not from this column.
 
@@ -47,6 +47,16 @@ Service URLs for CTAs:
 | 18 | Doing Great Work Isn’t Enough If People Can’t Find You | Thought leadership | Branding / Web Design | High | hold |
 | 19 | Most Small Businesses Don’t Have a Traffic Problem. They Have a Website Problem | Thought leadership | Web Design | High | queued |
 | 20 | We’re Not Selling Marketing Theory | Thought leadership | All | Medium | queued |
+| 21 | Online Marketing in Hunterdon County: Where a Small Business Should Start | Local commercial | Digital Marketing | High | queued |
+| 22 | What Branding Actually Means for a Hunterdon County Small Business | Local commercial | Branding | High | queued |
+| 23 | Online Advertising in Hunterdon County: When Paying for Clicks Makes Sense | Local commercial | Digital Marketing | High | queued |
+| 24 | Serving Several Towns? How to Show Up in Search Across Hunterdon County | Local commercial | Digital Marketing | High | queued |
+| 25 | Should a Long-Running New Jersey Company Rebrand? A Plain Test | Local commercial | Branding | High | queued |
+| 26 | Brand Strategy for Family-Owned Businesses in New Jersey | Local commercial | Branding | High | queued |
+| 27 | B2B Branding in New Jersey: How Local Service Companies Look Credible to Commercial Buyers | Local commercial | Branding | High | queued |
+| 28 | What a Hunterdon County Business Website Needs to Say About Where It Works | Local commercial | Web Design | High | queued |
+| 29 | Social Media for a Local Business in Hunterdon County: What to Post and What to Skip | Local commercial | Media Management | High | queued |
+| 30 | Customers Near You Cannot Find Your Business on Google? A Hunterdon County Checklist | Local commercial | Digital Marketing | High | queued |
 
 ---
 
@@ -305,3 +315,148 @@ If the first several published posts are all web design, pull the next one from 
 4. Human-edit. Only then discuss whether a draft command is worth building.
 
 No workflows, APIs, or publishing automation until a draft passes as something Brandible would actually publish.
+
+---
+
+## Local Hunterdon County series (21 to 30)
+
+Added December 1, 2026 as part of the SEO plan. These are High priority on purpose, so the Tuesday automation picks them before the older Medium topics, in id order (21 first, for the December 8 post).
+
+Rules for every post in this series:
+
+- Local angle: Hunterdon County and Central New Jersey. Brandible has no office or storefront. Serve the area remotely, never invent an address, and say so plainly if it comes up.
+- Link exactly one service page and one town page, each once, from the INTERNAL LINK CATALOG (the "Service link" and "Town link" lines in the topic). Natural anchor text. Do not link other pages unless the close needs the book-a-call link.
+- No invented local facts: no population figures, business counts, local events, landmarks, or statements about named local competitors.
+- No numbers or prices beyond the approved allowlist and what the site already shows.
+- Do not mention clients by name. Do not describe The Doorstep Detailer as a client.
+- Town links: Flemington is the only town page live today. Bridgewater, Clinton and Hillsborough are added to the link catalog and to these topics once each page is live. Never link a town page that is not live.
+
+### 21 — Online Marketing in Hunterdon County: Where a Small Business Should Start
+
+- **Proposed title:** Online Marketing in Hunterdon County: Where a Small Business Should Start
+- **Primary service:** Digital Marketing
+- **Service link:** `/services/digital-marketing/`
+- **Town link:** `/flemington-nj/`
+- **Target query:** online marketing hunterdon county nj
+- **Target reader:** Owner of a small Hunterdon County business who knows they need online marketing and does not know what to do first
+- **Why Brandible should write it:** Search Console, last 90 days: 62 impressions at average position about 20 for this query, the largest local query we already show for after branding. Dec 8 post.
+- **Natural CTA:** Digital marketing page, with a soft invite to book a call.
+- **Content type:** Local commercial
+- **Priority:** High
+
+### 22 — What Branding Actually Means for a Hunterdon County Small Business
+
+- **Proposed title:** What Branding Actually Means for a Hunterdon County Small Business
+- **Primary service:** Branding
+- **Service link:** `/services/branding/`
+- **Town link:** `/flemington-nj/`
+- **Target query:** branding hunterdon county
+- **Target reader:** Local owner who thinks branding means a logo and wants to know what a brand system does for a business customers already know by name
+- **Why Brandible should write it:** Search Console: 72 impressions at average position about 5 for this query, our best local position. A post gives that page a supporting article.
+- **Natural CTA:** Branding page.
+- **Content type:** Local commercial
+- **Priority:** High
+
+### 23 — Online Advertising in Hunterdon County: When Paying for Clicks Makes Sense
+
+- **Proposed title:** Online Advertising in Hunterdon County: When Paying for Clicks Makes Sense
+- **Primary service:** Digital Marketing
+- **Service link:** `/services/digital-marketing/`
+- **Town link:** `/flemington-nj/`
+- **Target query:** internet advertising hunterdon county nj
+- **Target reader:** Local owner weighing paid ads against waiting for search and referrals to build
+- **Why Brandible should write it:** Search Console: 22 impressions at position about 27 for internet advertising, 10 impressions at position about 42 for search engine marketing, all Hunterdon County.
+- **Natural CTA:** Digital marketing page. Ad spend is billed to the platform and is separate from Brandible's management fee, but quote no figures not already on the site.
+- **Content type:** Local commercial
+- **Priority:** High
+
+### 24 — Serving Several Towns? How to Show Up in Search Across Hunterdon County
+
+- **Proposed title:** Serving Several Towns? How to Show Up in Search Across Hunterdon County
+- **Primary service:** Digital Marketing
+- **Service link:** `/services/digital-marketing/`
+- **Town link:** `/flemington-nj/`
+- **Target query:** hunterdon county marketing
+- **Target reader:** Service business that works across Flemington, Clinton, Bridgewater, Hillsborough and nearby towns and wants to be found in each
+- **Why Brandible should write it:** Search Console: 4 impressions at position about 55 for hunterdon county marketing; supports the new town pages. Teaches how a business should present each town it serves honestly, without a fake storefront or a street address it does not have.
+- **Natural CTA:** Digital marketing page.
+- **Content type:** Local commercial
+- **Priority:** High
+
+### 25 — Should a Long-Running New Jersey Company Rebrand? A Plain Test
+
+- **Proposed title:** Should a Long-Running New Jersey Company Rebrand? A Plain Test
+- **Primary service:** Branding
+- **Service link:** `/services/branding/`
+- **Town link:** `/flemington-nj/`
+- **Target query:** rebranding agency nj
+- **Target reader:** Established New Jersey business wondering whether a rebrand is needed or a cleanup is enough
+- **Why Brandible should write it:** Search Console: 6 impressions at position about 21 for rebranding agency nj.
+- **Natural CTA:** Branding page. Include an honest case where the reader should not rebrand.
+- **Content type:** Local commercial
+- **Priority:** High
+
+### 26 — Brand Strategy for Family-Owned Businesses in New Jersey
+
+- **Proposed title:** Brand Strategy for Family-Owned Businesses in New Jersey
+- **Primary service:** Branding
+- **Service link:** `/services/branding/`
+- **Town link:** `/flemington-nj/`
+- **Target query:** brand strategy nj
+- **Target reader:** Owner of a long-running family business who wants a clear brand without losing what customers already trust
+- **Why Brandible should write it:** Search Console: brand strategy nj, brand strategy in nj and and a family-business version of the query all show impressions (one of them at position 4). Do not claim Brandible is family-owned or has family-business clients.
+- **Natural CTA:** Branding page.
+- **Content type:** Local commercial
+- **Priority:** High
+
+### 27 — B2B Branding in New Jersey: How Local Service Companies Look Credible to Commercial Buyers
+
+- **Proposed title:** B2B Branding in New Jersey: How Local Service Companies Look Credible to Commercial Buyers
+- **Primary service:** Branding
+- **Service link:** `/services/branding/`
+- **Town link:** `/flemington-nj/`
+- **Target query:** b2b branding nj
+- **Target reader:** Local trades or service company that sells to other businesses and needs to look established to them
+- **Why Brandible should write it:** Search Console: 7 impressions at position about 72 for b2b branding nj, plus 8 impressions for brand development nj.
+- **Natural CTA:** Branding page.
+- **Content type:** Local commercial
+- **Priority:** High
+
+### 28 — What a Hunterdon County Business Website Needs to Say About Where It Works
+
+- **Proposed title:** What a Hunterdon County Business Website Needs to Say About Where It Works
+- **Primary service:** Web Design
+- **Service link:** `/services/web-design/`
+- **Town link:** `/flemington-nj/`
+- **Target query:** web design hunterdon county
+- **Target reader:** Local service owner whose website never says which towns it serves
+- **Why Brandible should write it:** No Search Console data yet for this query. Supported by the Hunterdon County service-page titles shipped in PR #29. Keep it practical: service-area wording, contact details, no invented address.
+- **Natural CTA:** Web design page.
+- **Content type:** Local commercial
+- **Priority:** High
+
+### 29 — Social Media for a Local Business in Hunterdon County: What to Post and What to Skip
+
+- **Proposed title:** Social Media for a Local Business in Hunterdon County: What to Post and What to Skip
+- **Primary service:** Media Management
+- **Service link:** `/services/media-management/`
+- **Town link:** `/flemington-nj/`
+- **Target query:** social media marketing for small business
+- **Target reader:** Local owner posting inconsistently who wants a simple rule for what is worth posting
+- **Why Brandible should write it:** Low Search Console signal. Added so the series covers the media management service page. Keep it practical, and do not repeat the paid-or-DIY argument in the existing social media management post.
+- **Natural CTA:** Media management page.
+- **Content type:** Local commercial
+- **Priority:** High
+
+### 30 — Customers Near You Cannot Find Your Business on Google? A Hunterdon County Checklist
+
+- **Proposed title:** Customers Near You Cannot Find Your Business on Google? A Hunterdon County Checklist
+- **Primary service:** Digital Marketing
+- **Service link:** `/services/digital-marketing/`
+- **Town link:** `/flemington-nj/`
+- **Target query:** why isn't my business showing up when people search for services in my area
+- **Target reader:** Local owner who searches their own service and town and does not see their business
+- **Why Brandible should write it:** Search Console: the business not showing on google family is our biggest cluster, with roughly 250 impressions at position 35 to 50, including one for people searching for services in my area. Angle: a symptom-by-symptom check by town, not a repeat of the existing explainer.
+- **Natural CTA:** Digital marketing page.
+- **Content type:** Local commercial
+- **Priority:** High
