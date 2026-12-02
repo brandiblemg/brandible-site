@@ -103,6 +103,23 @@ input[type="number"]{ -moz-appearance:textfield; }
   backdrop-filter:saturate(180%) blur(8px);
 }
 
+/* Netlify honeypot. Off-screen / visually hidden, not display:none —
+   bots skip display:none inputs, and the field must stay in the submit. */
+.hidden-hp{
+  position:absolute;
+  top:-9999px;
+  left:0;
+  width:1px;
+  height:1px;
+  margin:0;
+  padding:0;
+  overflow:hidden;
+  clip:rect(0, 0, 0, 0);
+  clip-path:inset(50%);
+  white-space:nowrap;
+  border:0;
+}
+
 /* ---------- Success modal behavior ---------- */
 /* Lock scroll when modal is open (toggle via JS with body.modal-open) */
 body.modal-open{ overflow:hidden; }
