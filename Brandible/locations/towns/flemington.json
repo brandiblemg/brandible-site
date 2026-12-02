@@ -2,10 +2,10 @@
   "slug": "flemington-nj",
   "town": "Flemington",
   "title": "Marketing & Web Design in Flemington, NJ | Brandible",
-  "description": "Marketing, web design, and branding for small businesses in Flemington, Hunterdon County’s seat. We serve the borough and the surrounding area remotely.",
+  "description": "Marketing, web design, and branding for Flemington small businesses. Home-based in the borough, with no storefront; we meet clients at their business or online.",
   "eyebrow": "Flemington, NJ",
   "h1": "Marketing and web design in Flemington.",
-  "heroLead": "Flemington is the county seat of Hunterdon County, a borough with a mixed-use downtown surrounded by Raritan Township. Brandible helps small businesses there with marketing, websites, and branding. We have no office in town. We serve Flemington and the surrounding area remotely.",
+  "heroLead": "Flemington is the county seat of Hunterdon County, a borough with a mixed-use downtown surrounded by Raritan Township. Brandible helps small businesses there with marketing, websites, and branding. We are home-based in Flemington, with no storefront, and meet clients at their business or online.",
   "sections": [
     {
       "type": "prose",
@@ -67,7 +67,7 @@
   "faqs": [
     {
       "question": "Do you have an office in Flemington?",
-      "answer": "No. Brandible has no storefront. We serve Flemington and the surrounding area remotely, along with the rest of Hunterdon County and Somerset and Morris counties."
+      "answer": "Brandible is home-based in Flemington, with no storefront. We meet clients at their business or online, and we also serve the rest of Hunterdon County and Somerset and Morris counties."
     },
     {
       "question": "Which places around Flemington do you cover?",
@@ -89,7 +89,7 @@
   "cta": {
     "kicker": "Ready when you are",
     "heading": "Tell us what you want Flemington customers to see.",
-    "text": "A free consultation and a clear next step. We work remotely with businesses in Flemington and the surrounding area.",
+    "text": "A free consultation and a clear next step. We are home-based in Flemington, with no storefront, and meet clients at their business or online.",
     "primary": { "href": "/contact/#book-call", "label": "Book a free consultation" },
     "secondary": { "href": "/contact/", "label": "Contact us" }
   },
