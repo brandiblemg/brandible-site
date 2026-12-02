@@ -1,0 +1,110 @@
+{
+  "slug": "flemington-nj",
+  "town": "Flemington",
+  "title": "Marketing & Web Design in Flemington, NJ | Brandible",
+  "description": "Marketing, web design, and branding for small businesses in Flemington, Hunterdon County’s seat. We serve the borough and the surrounding area remotely.",
+  "eyebrow": "Flemington, NJ",
+  "h1": "Marketing and web design in Flemington.",
+  "heroLead": "Flemington is the county seat of Hunterdon County, a borough with a mixed-use downtown surrounded by Raritan Township. Brandible helps small businesses there with marketing, websites, and branding. We have no office in town. We serve Flemington and the surrounding area remotely.",
+  "sections": [
+    {
+      "type": "prose",
+      "id": "place",
+      "kicker": "The borough",
+      "heading": "The borough and the area around it are not the same market.",
+      "paragraphs": [
+        "Flemington’s 2022 master plan describes the borough as the county seat of Hunterdon County, surrounded by Raritan Township. The downtown is a historic mix of uses. The municipalities next to it are more car-dependent. As the county seat, the borough hosts the county courthouse and other county buildings, so people come in for county business and not only to shop.",
+        "The same plan notes that some job figures labeled Flemington use ZIP codes covering the borough plus Raritan Township and parts of East Amwell, Franklin, Readington, and Delaware townships. A customer who says Flemington may mean the borough, the mailing area, or both. Your website should say which one you serve.",
+        "Put that in plain language on the homepage and on each service page. If you also work in Clinton, Hillsborough, or elsewhere in Hunterdon, list those places. If you only take jobs inside the borough, say that.",
+        "The first screen of the homepage should say what you do, where you do it, and how to start. Use the same business name on the website and on your Google Business Profile. If you go to the customer instead of meeting them at a counter, say so, and do not publish a street address you do not have. Put the phone number where a thumb can reach it. Name the job. “Quality service in Flemington” does not tell anyone what you do."
+      ]
+    },
+    {
+      "type": "services",
+      "id": "services",
+      "kicker": "Services",
+      "heading": "Marketing, a website, and a brand, separately or together.",
+      "intro": "These can be one project or several. There are no long contracts.",
+      "items": [
+        {
+          "href": "/services/web-design/",
+          "name": "Web Design & Development",
+          "text": "A site built around the jobs you want and the places you cover, with a clear way to call or book. Most website projects take 2–4 weeks from start to launch, depending on complexity, page count, and how fast content and feedback come back. A simple landing page can be faster. A store or a more complex site can take longer."
+        },
+        {
+          "href": "/services/digital-marketing/",
+          "name": "Digital Marketing",
+          "text": "Search engine marketing, internet advertising, and email, reported against calls and leads. In Flemington that starts with the phrases people use when they add a town to the search."
+        },
+        {
+          "href": "/services/branding/",
+          "name": "Branding & Identity",
+          "text": "A logo, colors, type, and a short guide so the site, the Google profile, and your posts match. A downtown shop and a business that drives to the customer need different systems. Both need one they will use."
+        },
+        {
+          "href": "/services/media-management/",
+          "name": "Media Management",
+          "text": "Planning, design, captions, and scheduling so social posts stay current without you living in the apps."
+        },
+        {
+          "href": "/services/ai/",
+          "name": "OttoRun",
+          "text": "Missed calls, unwritten blogs, and leads that go cold. OttoDesk, OttoBlog, and OttoFollow handle that recurring work for Central New Jersey service businesses."
+        }
+      ]
+    },
+    {
+      "type": "prose",
+      "id": "start",
+      "kicker": "Getting started",
+      "heading": "A 30-minute call, then a scoped plan.",
+      "paragraphs": [
+        "Book a [free 30-minute consultation](/contact/#book-call) or send a message from the [contact page](/contact/). We reply within 24 hours on business days, usually sooner. The call covers the business, what is in the way, and whether we are a fit. You leave with practical recommendations you can use either way. There is no pitch deck and no obligation.",
+        "Bring the job you want more of and the towns you will actually travel to. You do not need a finished brief. If the first project is a website, plan on that 2–4 week range and on being available for content and feedback. Branding and marketing are scoped on the same call. You get a scoped recommendation and a transparent quote, not a mystery retainer."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Do you have an office in Flemington?",
+      "answer": "No. Brandible has no storefront. We serve Flemington and the surrounding area remotely, along with the rest of Hunterdon County and Somerset and Morris counties."
+    },
+    {
+      "question": "Which places around Flemington do you cover?",
+      "answer": "Hunterdon, Somerset, and Morris counties, including Flemington, Bridgewater, Clinton, Hillsborough, Somerville, Raritan, Whitehouse Station, Lebanon, Branchburg, Readington, High Bridge, and Lambertville."
+    },
+    {
+      "question": "How do we get started?",
+      "answer": "Book a free 30-minute consultation, or write to us through the contact page. We reply within 24 hours on business days, usually sooner. You get a look at your goals and a clear next step, with no obligation."
+    },
+    {
+      "question": "How long does a website take?",
+      "answer": "Most website projects take 2–4 weeks from start to launch. Timing depends on complexity, the number of pages, and how quickly we receive your content and feedback. A simple landing page can be faster. An online store or a more complex site can take longer."
+    },
+    {
+      "question": "Do we have to hire you for every service?",
+      "answer": "No. You can start with web design, branding, digital marketing, media management, or OttoRun, or combine them. Work is scoped to the goal. There are no long contracts."
+    }
+  ],
+  "cta": {
+    "kicker": "Ready when you are",
+    "heading": "Tell us what you want Flemington customers to see.",
+    "text": "A free consultation and a clear next step. We work remotely with businesses in Flemington and the surrounding area.",
+    "primary": { "href": "/contact/#book-call", "label": "Book a free consultation" },
+    "secondary": { "href": "/contact/", "label": "Contact us" }
+  },
+  "sources": [
+    {
+      "publisher": "Borough of Flemington",
+      "title": "2022 Master Plan, adopted December 13, 2022",
+      "url": "https://www.historicflemington.com/images/2023/02/2022_Master_Plan_1.pdf",
+      "usedFor": "County seat of Hunterdon County; surrounded by Raritan Township; historic mixed-use downtown versus more car-dependent neighboring municipalities; hosts the county courthouse and other county buildings; some Flemington job figures use ZIP codes that also cover Raritan Township and parts of East Amwell, Franklin, Readington, and Delaware townships."
+    },
+    {
+      "publisher": "Flemington Borough Police Department",
+      "title": "About Us",
+      "url": "https://www.flemingtonpolice.org/about-us",
+      "usedFor": "Confirms the borough is the county seat of Hunterdon County and is surrounded by Raritan Township."
+    }
+  ]
+}

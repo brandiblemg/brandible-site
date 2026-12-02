@@ -136,6 +136,14 @@
   to = "/services/ai/"
   status = 301
 
+# Town landing pages. Add a 301 here and a 200 rewrite below for each
+# file in Brandible/locations/towns/. generate-location-pages.js checks both.
+
+[[redirects]]
+  from = "/flemington-nj"
+  to = "/flemington-nj/"
+  status = 301
+
 # OttoRun vanity aliases. Canonical URL stays /services/ai/.
 # Keep these with the other 301s, before the 200 rewrites.
 # Do not add these paths to the sitemap.
@@ -248,6 +256,11 @@
 [[redirects]]
   from = "/services/ai/"
   to = "/services/ai/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/flemington-nj/"
+  to = "/flemington-nj/index.html"
   status = 200
 
 [[redirects]]
