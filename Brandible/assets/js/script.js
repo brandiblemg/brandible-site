@@ -177,9 +177,10 @@ document.addEventListener('DOMContentLoaded', () => {
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
 
-      // Honeypot
-      const honeypot = document.getElementById('company');
-      if (honeypot && (honeypot.value || '').trim() !== '') return;
+      // Any bot-field value, including spaces, is a bot. Stop before the POST
+      // so a Netlify 200 cannot fire generate_lead.
+      const botField = form.querySelector('input[name="bot-field"]');
+      if (botField && botField.value !== '') return;
 
       // Consent required
       if (consent && !consent.checked) { consentError?.classList.remove('hidden'); consent.focus(); return; }
@@ -197,6 +198,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const fd = new FormData(form);
         // Netlify requires form-name in payload for AJAX
         if (!fd.get('form-name')) fd.set('form-name', form.getAttribute('name') || 'contact');
+        if (!fd.has('bot-field')) fd.set('bot-field', botField ? botField.value : '');
 
         await fetch('/', {
           method: 'POST',
@@ -561,9 +563,10 @@ document.addEventListener('DOMContentLoaded', () => {
     form?.addEventListener('submit', async (e) => {
       e.preventDefault();
       
-      // Validate honeypot
-      const honeypot = form?.querySelector('input[name="website"]');
-      if (honeypot && honeypot.value.trim() !== '') return;
+      // Any bot-field value, including spaces, is a bot. Stop before the POST
+      // so a Netlify 200 cannot fire generate_lead.
+      const botField = form.querySelector('input[name="bot-field"]');
+      if (botField && botField.value !== '') return;
       
       // Validate date/time selection
       if (!selectedDate || !selectedTime){ 
@@ -624,6 +627,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!fd.get('form-name')) {
           fd.set('form-name', form.getAttribute('name') || 'consultation-booking');
         }
+        if (!fd.has('bot-field')) fd.set('bot-field', botField ? botField.value : '');
 
         // Submit to Netlify
         const response = await fetch('/', {

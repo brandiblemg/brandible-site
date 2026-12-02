@@ -289,13 +289,11 @@
               </div>
 
               <form id="bk-form" name="consultation-booking" method="POST"
-                    data-netlify="true" netlify-honeypot="website"
+                    data-netlify="true" netlify-honeypot="bot-field"
                     class="bk-form space-y-4">
                 <input type="hidden" id="bk-form-name" name="form-name" value="consultation-booking" />
 
-                <p class="hidden">
-                  <label>Website <input id="bk-website" name="website" type="text" tabindex="-1" autocomplete="off"></label>
-                </p>
+                <p class="hidden-hp" aria-hidden="true"><label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
 
                 <input type="hidden" id="bk-date" name="Date" />
                 <input type="hidden" id="bk-time" name="Time" />
@@ -363,7 +361,7 @@
         </p>
 
         <form id="contactForm" name="contact" method="POST"
-              data-netlify="true" netlify-honeypot="company"
+              data-netlify="true" netlify-honeypot="bot-field"
               class="contact-form space-y-5">
           <input type="hidden" id="contact-form-name" name="form-name" value="contact" />
 
@@ -417,9 +415,7 @@
             </div>
           </div>
 
-          <p class="hidden">
-            <label>Company <input id="company" name="company" type="text" tabindex="-1" autocomplete="off"></label>
-          </p>
+          <p class="hidden-hp" aria-hidden="true"><label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
 
           <input type="hidden" id="createdAt" name="Created At">
           <input type="hidden" id="pageUrl" name="Page URL">

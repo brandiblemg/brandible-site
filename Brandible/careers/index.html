@@ -215,7 +215,7 @@
           </div>
 
           <form id="careerForm" name="career" method="POST"
-                data-netlify="true" netlify-honeypot="website"
+                data-netlify="true" netlify-honeypot="bot-field"
                 enctype="multipart/form-data"
                 class="careers-form space-y-6 reveal" data-reveal="fade-up" data-reveal-delay="150">
             <input type="hidden" name="form-name" value="career" />
@@ -326,10 +326,7 @@
               </select>
             </div>
 
-            <!-- Honeypot (spam trap) — keep hidden -->
-            <p class="hidden">
-              <label>Website <input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></label>
-            </p>
+            <p class="hidden-hp" aria-hidden="true"><label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
 
             <!-- Hidden metadata fields — preserved for Netlify -->
             <input type="hidden" id="createdAt" name="Created At">
