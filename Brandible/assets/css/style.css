@@ -630,6 +630,9 @@ a.local-link:hover { color: #0A1633; }
   color: #fff;
   max-width: 14ch;
 }
+.services-hero-headline--place {
+  max-width: 11em;
+}
 
 .services-how {
   background: var(--brand-cloud);
