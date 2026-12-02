@@ -401,6 +401,7 @@ function buildGeneratePrompt({
     'For a Google Ads vs SEO topic, distinguish Google Ads, organic Search/SEO, and Brandible’s own service/pricing. Google Business Profile optimization and Local Services Ads stay out unless the owned question requires them.',
     'When an allowed claim has citation required, insert its {{AC#}} token after the Brandible sentence it supports. Code replaces the token with [Source](url). Use at most one token per paragraph unless two distinct approved facts are both required.',
     'Internal links: only URLs in the INTERNAL LINK CATALOG. 1–3 useful links. Do not repeat a destination. Do not link unpublished drafts.',
+    'Local topics: when the SELECTED TOPIC lists a Service link and a Town link, link each one exactly once in the body with natural anchor text. Both URLs are in the INTERNAL LINK CATALOG. Keep local references to Hunterdon County, Central New Jersey, and the linked town. Do not invent local facts, addresses, landmarks, or competitor claims. Brandible has no office; it serves the area remotely.',
     'SEO: meta_title can be shorter than the editorial title. No | Brandible suffix. meta_description 80–170 characters. excerpt is listing-card copy, not a copy of meta_description. slug is short and search-intent, not the full headline.',
     '',
     '=== PHASE 1 HARD CHECKS ===',
@@ -453,6 +454,7 @@ function buildRevisionPrompt(article, problems, { facts, catalog, sourcePack, to
   return [
     'Revise this Brandible blog JSON so it passes validation.',
     'Keep the same argument and the same owned question. Fix only the listed failures.',
+    'If the article already links a service page and a town page, keep both links.',
     topic ? `Owned question: ${topic.title}` : '',
     'Return JSON only with keys: title, slug, meta_title, meta_description, excerpt, category, body, claims, cta, resolutions.',
     'claims may include first_party, hypothetical, and opinion only. Do not return sourced_fact rows.',
