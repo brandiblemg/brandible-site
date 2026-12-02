@@ -165,13 +165,15 @@ body.modal-open{ overflow:hidden; }
     opacity 220ms ease-out;
 }
 .faq-open .faq-answer{ opacity: 1; }
-.faq-answer a {
+.faq-answer a,
+a.local-link {
   color: #1D4ED8;
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 0.15em;
 }
-.faq-answer a:hover { color: #0A1633; }
+.faq-answer a:hover,
+a.local-link:hover { color: #0A1633; }
 
 @media (prefers-reduced-motion: reduce){
   .faq-answer{ transition: none !important; }
