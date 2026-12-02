@@ -7,6 +7,8 @@ const os = require('os');
 const path = require('path');
 
 const { parseFrontmatter, filenameSlug } = require('./blog-draft/catalog');
+const { parseFrontmatter: parsePostFile } = require('./blog-content');
+const { prerenderProblems } = require('./blog-markdown');
 const { loadFacts } = require('./blog-draft/facts');
 const { parseQueueTopics, findTopic, padTopicId } = require('./blog-draft/queue');
 const { unlinkQuiet } = require('./blog-image/commit');
@@ -389,6 +391,7 @@ function buildPrBody(payload) {
     `- **Image:** \`${payload.imageRel}\``,
     `- **Facts verified:** ${payload.factsLastVerified}`,
     `- **draft:** \`true\` — merging this PR does not publish or list the post. Flip \`draft: false\` only after human approval.`,
+    '- **Prerender:** The draft passed the same body check the validator runs. After `draft: false`, `npm run build` (the Netlify build) writes the full article HTML from this markdown. No separate HTML edit.',
     '',
     '### Automated cleanup',
     ...repairLines(payload.sidecar && payload.sidecar.repairs),
@@ -485,9 +488,16 @@ function generatePackage(topic) {
     created.push(imagePath, imageSidecarPath);
 
     const imageSidecar = readJson(imageSidecarPath);
-    const post = parseFrontmatter(fs.readFileSync(postPath, 'utf8'));
+    const rawPost = fs.readFileSync(postPath, 'utf8');
+    const post = parseFrontmatter(rawPost);
     if (post.draft !== true) {
       throw new Error('Automation refusing to continue because draft is not true.');
+    }
+    const prerenderGaps = prerenderProblems(parsePostFile(rawPost).body);
+    if (prerenderGaps.length) {
+      throw new Error(
+        `New post failed the prerender check. The build would not emit its full HTML.\n- ${prerenderGaps.join('\n- ')}`
+      );
     }
 
     return {

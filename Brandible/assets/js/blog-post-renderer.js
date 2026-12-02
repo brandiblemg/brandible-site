@@ -94,10 +94,64 @@ function escapeHtml(str) {
     .replace(/"/g, '&quot;');
 }
 
+function pageDocumentTitle(seoTitle) {
+  if (typeof BrandibleBlogTitle !== 'undefined' && BrandibleBlogTitle.documentTitle) {
+    return BrandibleBlogTitle.documentTitle(seoTitle);
+  }
+  const headline = String(seoTitle || '').trim();
+  return headline ? `${headline} | Brandible` : 'Blog | Brandible';
+}
+
+function bindShareControls(shareRoot) {
+  if (!shareRoot) return;
+
+  const copyButton = shareRoot.querySelector('.copy-link-btn');
+  if (copyButton && !copyButton.dataset.bound) {
+    copyButton.dataset.bound = 'true';
+    copyButton.addEventListener('click', function() {
+      const urlToCopy = this.getAttribute('data-copy-url');
+      if (urlToCopy) {
+        copyToClipboard(urlToCopy);
+      }
+    });
+  }
+
+  const messagesButtons = shareRoot.querySelectorAll('.messages-share-btn');
+  messagesButtons.forEach(button => {
+    if (button.dataset.bound) return;
+    button.dataset.bound = 'true';
+    button.addEventListener('click', async function() {
+      const url = this.getAttribute('data-share-url');
+      const title = this.getAttribute('data-share-title');
+
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: title,
+            text: `${title} - Brandible Marketing Group`,
+            url: url
+          });
+        } catch (err) {
+          if (err.name !== 'AbortError') {
+            window.location.href = `sms:?body=${encodeURIComponent(`${title} - Brandible Marketing Group`)}%20${encodeURIComponent(url)}`;
+          }
+        }
+      } else {
+        window.location.href = `sms:?body=${encodeURIComponent(`${title} - Brandible Marketing Group`)}%20${encodeURIComponent(url)}`;
+      }
+    });
+  });
+}
+
 // Load and render blog post
 async function loadBlogPost() {
   const postContainer = document.getElementById('blog-post-content');
   if (!postContainer) return;
+
+  if (postContainer.getAttribute('data-prerendered') === 'true') {
+    bindShareControls(postContainer);
+    return;
+  }
 
   // Get slug from URL query parameter or path
   const urlParams = new URLSearchParams(window.location.search);
@@ -206,7 +260,7 @@ async function loadBlogPost() {
 
     // Update page metadata
     if (seoTitle) {
-      document.title = `${seoTitle} | Brandible Marketing Group`;
+      document.title = pageDocumentTitle(seoTitle);
 
       // Update static H1 tag for SEO crawlers (visible in HTML before JS executes)
       const staticH1 = document.getElementById('blog-post-title');
@@ -218,13 +272,13 @@ async function loadBlogPost() {
       // Update Open Graph title (include brand name for SEO)
       const ogTitle = document.querySelector('meta[property="og:title"]');
       if (ogTitle) {
-        ogTitle.setAttribute('content', `${seoTitle} | Brandible Marketing Group`);
+        ogTitle.setAttribute('content', pageDocumentTitle(seoTitle));
       }
 
       // Update Twitter Card title (include brand name for SEO)
       const twitterTitle = document.querySelector('meta[name="twitter:title"]');
       if (twitterTitle) {
-        twitterTitle.setAttribute('content', `${seoTitle} | Brandible Marketing Group`);
+        twitterTitle.setAttribute('content', pageDocumentTitle(seoTitle));
       }
     }
 
@@ -531,7 +585,7 @@ function addArticleSchema(frontmatter, postFile, body) {
   const articleSchema = {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
-    headline: frontmatter.title || 'Blog Post',
+    headline: pageDocumentTitle(frontmatter.meta_title || frontmatter.title || 'Blog Post'),
     description: schemaDescription,
     image: [schemaImage],
     datePublished,
@@ -700,39 +754,7 @@ function renderPost(frontmatter, body, container) {
     `;
   }
 
-  const copyButton = container.querySelector('.copy-link-btn');
-  if (copyButton) {
-    copyButton.addEventListener('click', function() {
-      const urlToCopy = this.getAttribute('data-copy-url');
-      if (urlToCopy) {
-        copyToClipboard(urlToCopy);
-      }
-    });
-  }
-
-  const messagesButtons = container.querySelectorAll('.messages-share-btn');
-  messagesButtons.forEach(button => {
-    button.addEventListener('click', async function() {
-      const url = this.getAttribute('data-share-url');
-      const title = this.getAttribute('data-share-title');
-
-      if (navigator.share) {
-        try {
-          await navigator.share({
-            title: title,
-            text: `${title} - Brandible Marketing Group`,
-            url: url
-          });
-        } catch (err) {
-          if (err.name !== 'AbortError') {
-            window.location.href = `sms:?body=${encodeURIComponent(`${title} - Brandible Marketing Group`)}%20${encodeURIComponent(url)}`;
-          }
-        }
-      } else {
-        window.location.href = `sms:?body=${encodeURIComponent(`${title} - Brandible Marketing Group`)}%20${encodeURIComponent(url)}`;
-      }
-    });
-  });
+  bindShareControls(container);
 
   if (!hadStaticCluster) {
     loadRelatedPosts(slug).then(relatedPostsHTML => {

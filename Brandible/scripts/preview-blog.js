@@ -8,6 +8,7 @@ const { URL } = require('url');
 
 const { BRANDIBLE_ROOT, REPO_ROOT } = require('./blog-image/config');
 const { readPost } = require('./blog-image/frontmatter');
+const { documentTitle } = require('../assets/js/blog-document-title');
 
 const DEFAULT_PORT = 4173;
 const HOST = '127.0.0.1';
@@ -115,15 +116,24 @@ function previewMarkdown(raw) {
   return `${match[1]}${yaml}${match[3]}${raw.slice(match[0].length)}`;
 }
 
-function buildPreviewHtml(title) {
+function buildPreviewHtml(title, seoHeadline) {
   if (!fs.existsSync(TEMPLATE_PATH)) {
     fail(`Blog post template not found: ${TEMPLATE_PATH}`);
   }
   let html = fs.readFileSync(TEMPLATE_PATH, 'utf8');
   html = html.replace(/\.\.\/assets\//g, '../../assets/');
   const escapedTitle = escapeHtml(title);
+  const pageTitle = escapeHtml(documentTitle(seoHeadline || title));
   html = html.replace(/\{\{BLOG_POST_TITLE\}\}/g, escapedTitle);
-  html = html.replace(/<title>.*?<\/title>/, `<title>${escapedTitle} | Brandible Marketing Group</title>`);
+  html = html.replace(/<title>.*?<\/title>/, `<title>${pageTitle}</title>`);
+  html = html.replace(
+    /<meta property="og:title" content="[^"]*" \/>/,
+    `<meta property="og:title" content="${pageTitle}" />`
+  );
+  html = html.replace(
+    /<meta name="twitter:title" content="[^"]*" \/>/,
+    `<meta name="twitter:title" content="${pageTitle}" />`
+  );
   html = html.replace(
     /<meta name="robots" content="[^"]*" \/>/,
     '<meta name="robots" content="noindex, nofollow" />'
@@ -190,8 +200,8 @@ function sendFile(res, filePath) {
   send(res, 200, data, { 'content-type': mimeFor(filePath) });
 }
 
-function createPreviewServer({ postPath, filename, slug, title }) {
-  const previewHtml = buildPreviewHtml(title);
+function createPreviewServer({ postPath, filename, slug, title, seoHeadline }) {
+  const previewHtml = buildPreviewHtml(title, seoHeadline);
   const previewIndex = previewIndexJson(filename);
   const previewPath = `/blogs/${slug}/`;
   const markdownUrl = `/blogs/posts/${filename}`;
@@ -286,7 +296,8 @@ async function main() {
     postPath,
     filename,
     slug,
-    title: post.title
+    title: post.title,
+    seoHeadline: (post.fields && post.fields.meta_title) || post.title
   });
 
   try {

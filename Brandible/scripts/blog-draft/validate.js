@@ -7,6 +7,7 @@ const { buildAllowlist, moneySetHas } = require('./facts');
 const { findAllowedClaim, isAbsoluteUpgrade } = require('./allowed-claims');
 const { matchingRenderedFact, isRenderedAllowedFact, extractClaimTokens, ctaNamesBrandible, SOURCE_LINK_LABEL } = require('./assemble');
 const { segmentMarkdownSentences, isMarkdownHeading } = require('./segments');
+const { prerenderProblems } = require('../blog-markdown');
 const {
   sourceUrlSet,
   topicAllowedProducts,
@@ -1542,6 +1543,12 @@ function validateGeneratedArticle(article, context) {
   problems.push(...checkRenderedCitations(article, sourcePack, allowedClaims));
   problems.push(...checkCitationQuality(article, sourcePack, allowedClaims));
   problems.push(...checkAbsoluteWording(article, allowedClaims));
+  problems.push(
+    ...prerenderProblems(article.body).map((message) => ({
+      code: 'V10_OTHER',
+      message
+    }))
+  );
   return stampProblems(problems);
 }
 
