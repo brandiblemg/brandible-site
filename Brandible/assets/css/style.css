@@ -912,7 +912,6 @@ a.local-link:hover { color: #0A1633; }
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 1.5rem;
 }
 .svc-detail-hero-media.ottorun-hero-visual img {
   width: auto;
@@ -921,19 +920,10 @@ a.local-link:hover { color: #0A1633; }
   border-radius: 0;
   box-shadow: none;
 }
-.svc-detail-hero-media.ottorun-hero-visual img.ottorun-logo {
-  width: min(100%, 22rem);
-  height: auto;
-  background: transparent;
-  border: 0;
-  border-radius: 0;
-  padding: 0;
-  box-shadow: none;
-  /* Wordmark ink is #11264E, about 1.2:1 on the navy hero. Knock opaque pixels out to white. */
-  filter: brightness(0) invert(1);
-}
 .ottorun-mascot {
+  display: block;
   width: min(100%, 15.5rem);
+  margin-inline: auto;
 }
 .ottorun-products {
   display: grid;
