@@ -1,82 +1,22 @@
-// Generate static HTML files for blog posts with correct meta tags
-// This ensures social media crawlers see the correct Open Graph tags
+// Generate static HTML files for blog posts with correct meta tags and article body.
+// Markdown in blogs/posts remains the source of truth. Netlify runs this during build.
 const fs = require('fs');
 const path = require('path');
+const { documentTitle } = require('../assets/js/blog-document-title');
+const {
+  escapeHtml,
+  estimateReadTime,
+  formatDisplayDate,
+  generateSlug,
+  isDraftPost,
+  loadMarkdownPosts,
+  sortNewest,
+  visibleImageUrl
+} = require('./blog-content');
+const { prerenderProblems, renderMarkdown } = require('./blog-markdown');
 
 const postsDir = path.join(__dirname, '../blogs/posts');
 const outputDir = path.join(__dirname, '../blogs');
-
-// Parse frontmatter from markdown content
-function parseFrontmatter(content) {
-  const frontmatterRegex = /^---\s*\n([\s\S]*?)\n---\s*\n([\s\S]*)$/;
-  const match = content.match(frontmatterRegex);
-  
-  if (!match) {
-    return { frontmatter: {}, body: content };
-  }
-  
-  const frontmatterText = match[1];
-  const body = match[2];
-  const frontmatter = {};
-  let currentKey = null;
-
-  frontmatterText.split('\n').forEach(line => {
-    if (/^\s+\S/.test(line) && currentKey && typeof frontmatter[currentKey] === 'string') {
-      const extra = line.trim();
-      if (extra) {
-        frontmatter[currentKey] = `${frontmatter[currentKey]} ${extra}`.replace(/\s+/g, ' ').trim();
-      }
-      return;
-    }
-
-    const colonIndex = line.indexOf(':');
-    if (colonIndex > 0) {
-      const key = line.substring(0, colonIndex).trim();
-      let value = line.substring(colonIndex + 1).trim();
-      currentKey = key;
-      
-      // Remove quotes if present
-      if ((value.startsWith('"') && value.endsWith('"')) || 
-          (value.startsWith("'") && value.endsWith("'"))) {
-        value = value.slice(1, -1);
-      }
-      
-      // Handle arrays (tags)
-      if (value.startsWith('[') && value.endsWith(']')) {
-        value = value.slice(1, -1).split(',').map(v => v.trim().replace(/['"]/g, ''));
-      }
-
-      if (value === 'true') value = true;
-      else if (value === 'false') value = false;
-
-      frontmatter[key] = value;
-    } else {
-      currentKey = null;
-    }
-  });
-  
-  return { frontmatter, body };
-}
-
-// Generate slug from filename
-function generateSlug(filename) {
-  return filename.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace('.md', '');
-}
-
-// Format date
-function formatDate(dateString) {
-  if (!dateString) return '';
-  try {
-    const date = new Date(dateString);
-    return date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
-  } catch (e) {
-    return dateString;
-  }
-}
-
-function isDraftPost(frontmatter) {
-  return frontmatter.draft === true;
-}
 
 function toIso8601Date(value) {
   if (!value) return new Date().toISOString();
@@ -88,16 +28,6 @@ function countWords(markdownBody) {
   if (!markdownBody || !String(markdownBody).trim()) return undefined;
   const n = String(markdownBody).trim().split(/\s+/).length;
   return n > 0 ? n : undefined;
-}
-
-function escapeHtmlEntity(str) {
-  if (!str) return '';
-  return String(str)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#039;');
 }
 
 /** Related service URLs for topic clusters — keep in sync with getRelatedServices() in blog-post-renderer.js */
@@ -213,20 +143,151 @@ function collectRelatedServiceEntries(frontmatter, max = 3) {
   return entries.slice(0, max);
 }
 
-function buildStaticTopicClusterHtml(frontmatter, slug, publishedPosts) {
+function buildStaticTopicClusterHtml() {
   return '';
 }
 
-function buildPublishedPostIndex(postsDir, mdFiles) {
-  const list = [];
-  for (const mdFile of mdFiles) {
-    const filePath = path.join(postsDir, mdFile);
-    const content = fs.readFileSync(filePath, 'utf8');
-    const { frontmatter } = parseFrontmatter(content);
-    if (!frontmatter.title || isDraftPost(frontmatter)) continue;
-    list.push({ slug: generateSlug(mdFile), title: frontmatter.title });
-  }
-  return list;
+function shareUrls(title, postUrl) {
+  const encodedTitle = encodeURIComponent(title);
+  const encodedUrl = encodeURIComponent(postUrl);
+  const encodedText = encodeURIComponent(`${title} - Brandible Marketing Group`);
+  return {
+    facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`,
+    linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`,
+    email: `mailto:?subject=${encodedTitle}&body=${encodedText}%20${encodedUrl}`
+  };
+}
+
+function buildRelatedServicesHtml(frontmatter) {
+  return collectRelatedServiceEntries(frontmatter, 3)
+    .map(
+      (service) => `    <a href="${escapeHtml(service.url)}" class="blog-service-link">
+      <span class="blog-service-name">${escapeHtml(service.name)}</span>
+      <span class="blog-service-desc">${escapeHtml(service.description)}</span>
+    </a>`
+    )
+    .join('\n');
+}
+
+function buildRelatedPostsHtml(post, publishedPosts) {
+  const others = sortNewest(publishedPosts.filter((item) => item.slug !== post.slug)).slice(0, 2);
+  if (!others.length) return '';
+  return others
+    .map((item) => {
+      const title = escapeHtml(item.frontmatter.title);
+      const excerpt = item.frontmatter.excerpt ? escapeHtml(item.frontmatter.excerpt) : '';
+      const metaParts = [
+        formatDisplayDate(item.frontmatter.date),
+        item.frontmatter.category ? escapeHtml(item.frontmatter.category) : ''
+      ].filter(Boolean);
+      return `      <article class="blog-list-item blog-related-item">
+        <p class="blog-list-meta">${metaParts.join(' · ')}</p>
+        <h4 class="blog-list-title">
+          <a href="/blogs/${item.slug}/">${title}</a>
+        </h4>
+        ${excerpt ? `<p class="blog-list-excerpt">${excerpt}</p>` : ''}
+        <a href="/blogs/${item.slug}/" class="blog-list-read" aria-label="Read: ${title}">
+          Read
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+          </svg>
+        </a>
+      </article>`;
+    })
+    .join('\n');
+}
+
+function buildPostMetaHtml(frontmatter, body) {
+  const title = escapeHtml(frontmatter.title);
+  const metaParts = [
+    frontmatter.category ? escapeHtml(frontmatter.category) : '',
+    formatDisplayDate(frontmatter.date),
+    estimateReadTime(body),
+    frontmatter.author ? `By ${escapeHtml(frontmatter.author)}` : ''
+  ].filter(Boolean);
+  return `<nav aria-label="Breadcrumb" class="blog-breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><a href="/blogs/">Blog</a></li>
+          <li aria-current="page">${title}</li>
+        </ol>
+      </nav>
+      <p class="blog-post-meta">${metaParts.join(' · ')}</p>`;
+}
+
+function buildArticleHtml(post, publishedPosts) {
+  const frontmatter = post.frontmatter;
+  const body = post.body;
+  const title = frontmatter.title || 'Blog Post';
+  const postUrl = `https://www.brandiblemg.com/blogs/${post.slug}/`;
+  const shares = shareUrls(title, postUrl);
+  const imgSrc = visibleImageUrl(frontmatter.featured_image);
+  const imgAlt = escapeHtml(
+    frontmatter.featured_image_alt || (title ? `Featured image for ${title}` : 'Blog post featured image')
+  );
+  const tags = Array.isArray(frontmatter.tags) ? frontmatter.tags : [];
+  const related = buildRelatedPostsHtml(post, publishedPosts);
+  const escapedTitle = escapeHtml(title);
+
+  return `${imgSrc ? `<div class="blog-post-hero-media">
+        <img src="${escapeHtml(imgSrc)}" alt="${imgAlt}" loading="lazy" decoding="async" />
+      </div>` : ''}
+
+      ${frontmatter.excerpt ? `<p class="blog-post-dek">${escapeHtml(frontmatter.excerpt)}</p>` : ''}
+
+      <div class="blog-share">
+        <span class="blog-share-label">Share</span>
+        <div class="blog-share-actions">
+          <a href="${shares.facebook}" target="_blank" rel="noopener noreferrer" class="blog-share-btn" aria-label="Share on Facebook">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          </a>
+          <a href="${shares.linkedin}" target="_blank" rel="noopener noreferrer" class="blog-share-btn" aria-label="Share on LinkedIn">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          </a>
+          <a href="${shares.email}" class="blog-share-btn" aria-label="Share via Email">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          </a>
+          <button type="button" data-share-url="${postUrl}" data-share-title="${escapedTitle}" class="blog-share-btn messages-share-btn" aria-label="Share via Messages">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+          </button>
+          <button type="button" data-copy-url="${escapeHtml(postUrl)}" class="blog-share-btn copy-link-btn" aria-label="Copy link to clipboard" title="Copy link">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="prose prose-blog">
+        ${renderMarkdown(body)}
+      </div>
+      ${tags.length ? `
+      <footer class="blog-post-tags">
+        <span class="blog-tags-label">Tags</span>
+        <div class="blog-tags">
+          ${tags.map((tag) => `<span class="blog-tag">${escapeHtml(tag)}</span>`).join('')}
+        </div>
+      </footer>` : ''}
+
+      <div class="blog-related-services">
+        <h3 class="blog-section-heading">Related Services</h3>
+        <div class="blog-service-links">
+${buildRelatedServicesHtml(frontmatter)}
+        </div>
+      </div>
+
+      <section class="blog-related-posts">
+        <h3 class="blog-section-heading">More from Our Blog</h3>
+        <div class="blog-list" id="related-posts-container">
+          ${related || '<div class="blog-list-status"><p class="text-slate-500 text-sm">No other posts available</p></div>'}
+        </div>
+        <div class="blog-related-footer">
+          <a href="/blogs/" class="blog-list-read">
+            View all posts
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+            </svg>
+          </a>
+        </div>
+      </section>`;
 }
 
 function buildBlogPostingSchema(frontmatter, body, postUrl, title, description, imageUrl) {
@@ -366,40 +427,32 @@ function getImageUrl(imagePath) {
   return `https://www.brandiblemg.com${imagePath.startsWith('/') ? imagePath : `/${imagePath}`}`;
 }
 
-// Read the post.html template
-const templatePath = path.join(outputDir, 'post.html');
-const template = fs.readFileSync(templatePath, 'utf8');
+function generateBlogPosts(options = {}) {
+  const sourceDir = options.postsDir || postsDir;
+  const destDir = options.outputDir || outputDir;
+  const templatePath = options.templatePath || path.join(outputDir, 'post.html');
+  const template = fs.readFileSync(templatePath, 'utf8');
+  const posts = loadMarkdownPosts(sourceDir);
 
-try {
-  // Read all files in posts directory
-  const files = fs.readdirSync(postsDir);
-  
-  // Filter for .md files
-  const mdFiles = files.filter(file => file.endsWith('.md'));
-  
-  if (mdFiles.length === 0) {
-    console.log('⚠️  No blog posts found');
-    process.exit(0);
+  if (posts.length === 0) {
+    return [];
   }
 
-  const publishedPosts = buildPublishedPostIndex(postsDir, mdFiles);
+  const publishedPosts = sortNewest(posts.filter((post) => post.published));
+  const generated = [];
 
-  let generatedCount = 0;
-  
-  // Process each markdown file
-  mdFiles.forEach(mdFile => {
+  posts.forEach((post) => {
+    const mdFile = post.filename;
     try {
-      const filePath = path.join(postsDir, mdFile);
-      const content = fs.readFileSync(filePath, 'utf8');
-      const { frontmatter, body } = parseFrontmatter(content);
-      
+      const { frontmatter, body } = post;
+
       if (!frontmatter.title) {
         console.log(`⚠️  Skipping ${mdFile} - no title found`);
         return;
       }
 
-      const slug = generateSlug(mdFile);
-      const slugDir = path.join(outputDir, slug);
+      const slug = post.slug;
+      const slugDir = path.join(destDir, slug);
       const outputPath = path.join(slugDir, 'index.html');
 
       if (isDraftPost(frontmatter)) {
@@ -419,7 +472,7 @@ try {
       const imageUrl = getImageUrl(frontmatter.og_image || frontmatter.featured_image);
       const title = frontmatter.title;
       const seoHeadline = frontmatter.meta_title || title;
-      const titleWithBrand = `${seoHeadline} | Brandible Marketing Group`;
+      const titleWithBrand = documentTitle(seoHeadline);
       const description =
         frontmatter.meta_description ||
         frontmatter.excerpt ||
@@ -432,18 +485,7 @@ try {
       // but from /blogs/[slug]/index.html we need ../../assets/
       // Replace every occurrence (e.g. both URLs in srcset) so logo and all assets load
       html = html.replace(/\.\.\/assets\//g, '../../assets/');
-      
-      // Escape HTML entities
-      const escapeHtml = (str) => {
-        if (!str) return '';
-        return str
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#039;');
-      };
-      
+
       const escapedTitle = escapeHtml(titleWithBrand);
       const escapedTitleForH1 = escapeHtml(title);
       const escapedDescription = escapeHtml(description);
@@ -586,7 +628,7 @@ try {
         frontmatter,
         body,
         postUrl,
-        title,
+        titleWithBrand,
         description,
         imageUrl
       );
@@ -602,7 +644,7 @@ try {
         html = html.replace('  <!-- INJECT_BLOG_POSTING_SCHEMA -->\n', `  ${blogPostingScript}\n  ${faqScript}`);
       }
 
-      const topicClusterHtml = buildStaticTopicClusterHtml(frontmatter, slug, publishedPosts);
+      const topicClusterHtml = buildStaticTopicClusterHtml();
       if (!html.includes('<!-- INJECT_STATIC_TOPIC_CLUSTER -->')) {
         console.warn(`⚠️  Topic cluster placeholder missing for ${mdFile}`);
       } else {
@@ -612,23 +654,56 @@ try {
         );
       }
 
+      const gaps = prerenderProblems(body);
+      if (gaps.length) {
+        throw new Error(gaps.join(' '));
+      }
+      const articleHtml = buildArticleHtml(post, publishedPosts);
+      const metaHtml = buildPostMetaHtml(frontmatter, body);
+      if (!html.includes('<!-- INJECT_POST_BODY -->') || !html.includes('<!-- INJECT_POST_META -->')) {
+        throw new Error('Post template is missing INJECT_POST_BODY or INJECT_POST_META');
+      }
+      html = html.replace('<!-- INJECT_POST_META -->', metaHtml);
+      html = html.replace(
+        '<div id="blog-post-content" class="min-h-[400px]"><!-- INJECT_POST_BODY --></div>',
+        `<div id="blog-post-content" class="min-h-[400px]" data-prerendered="true">\n${articleHtml}\n        </div>`
+      );
+
       if (!fs.existsSync(slugDir)) {
         fs.mkdirSync(slugDir, { recursive: true });
       }
 
       fs.writeFileSync(outputPath, html, 'utf8');
-      
-      generatedCount++;
+      generated.push({ slug, file: outputPath, title: titleWithBrand });
       console.log(`✅ Generated: /blogs/${slug}/index.html`);
-      
     } catch (error) {
-      console.error(`❌ Error processing ${mdFile}:`, error.message);
+      throw new Error(`${mdFile}: ${error.message}`);
     }
   });
-  
-  console.log(`\n✅ Successfully generated ${generatedCount} blog post HTML files with correct meta tags`);
-  
-} catch (error) {
-  console.error('❌ Error generating blog posts:', error.message);
-  process.exit(1);
+
+  return generated;
 }
+
+function main() {
+  try {
+    const generated = generateBlogPosts();
+    if (!generated.length && loadMarkdownPosts(postsDir).length === 0) {
+      console.log('⚠️  No blog posts found');
+      return;
+    }
+    console.log(`\n✅ Successfully generated ${generated.length} blog post HTML files with full article HTML`);
+  } catch (error) {
+    console.error('❌ Error generating blog posts:', error.message);
+    process.exit(1);
+  }
+}
+
+if (require.main === module) {
+  main();
+}
+
+module.exports = {
+  generateBlogPosts,
+  buildArticleHtml,
+  documentTitle
+};

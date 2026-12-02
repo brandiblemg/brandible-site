@@ -84,6 +84,18 @@ function setFilterChipActive(activeButton) {
 
 async function loadBlogPosts() {
   const blogContainer = document.getElementById('blog-posts-grid');
+  const staticPosts = document.getElementById('static-blog-posts');
+  const featured = document.getElementById('blog-featured');
+  const prerendered =
+    (staticPosts && staticPosts.getAttribute('data-prerendered') === 'true') ||
+    (featured && featured.getAttribute('data-prerendered') === 'true');
+  const hasStaticLink = document.querySelector(
+    '#blog-featured a[href^="/blogs/"], #static-blog-posts a[href^="/blogs/"]'
+  );
+  if (prerendered && hasStaticLink) {
+    initializeFilters();
+    return;
+  }
   if (!blogContainer) return;
 
   blogContainer.innerHTML = `
@@ -307,7 +319,7 @@ function initializeFilters() {
   }
 
   function filterPosts() {
-    const blogPosts = document.querySelectorAll('#blog-featured .blog-post, #blog-posts-grid .blog-post');
+    const blogPosts = document.querySelectorAll('#blog-featured .blog-post, #static-blog-posts .blog-post, #blog-posts-grid .blog-post');
     let visibleCount = 0;
 
     blogPosts.forEach(post => {

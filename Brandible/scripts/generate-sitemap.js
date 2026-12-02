@@ -5,59 +5,11 @@
 const fs = require('fs');
 const path = require('path');
 const { execSync } = require('child_process');
+const { loadMarkdownPosts, postLastmod } = require('./blog-content');
 
 const repoRoot = path.join(__dirname, '../..');
 const postsDir = path.join(__dirname, '../blogs/posts');
 const sitemapPath = path.join(__dirname, '../sitemap.xml');
-
-function parseFrontmatter(content) {
-  const frontmatterRegex = /^---\s*\n([\s\S]*?)\n---\s*\n([\s\S]*)$/;
-  const match = content.match(frontmatterRegex);
-  if (!match) {
-    return { frontmatter: {}, body: content };
-  }
-  const frontmatterText = match[1];
-  const frontmatter = {};
-  let currentKey = null;
-  frontmatterText.split('\n').forEach(line => {
-    if (/^\s+\S/.test(line) && currentKey && typeof frontmatter[currentKey] === 'string') {
-      const extra = line.trim();
-      if (extra) {
-        frontmatter[currentKey] = `${frontmatter[currentKey]} ${extra}`.replace(/\s+/g, ' ').trim();
-      }
-      return;
-    }
-    const colonIndex = line.indexOf(':');
-    if (colonIndex > 0) {
-      const key = line.substring(0, colonIndex).trim();
-      let value = line.substring(colonIndex + 1).trim();
-      currentKey = key;
-      if ((value.startsWith('"') && value.endsWith('"')) ||
-          (value.startsWith("'") && value.endsWith("'"))) {
-        value = value.slice(1, -1);
-      }
-      if (value.startsWith('[') && value.endsWith(']')) {
-        value = value.slice(1, -1).split(',').map(v => v.trim().replace(/['"]/g, ''));
-      }
-      if (value === 'true') value = true;
-      else if (value === 'false') value = false;
-      frontmatter[key] = value;
-    } else {
-      currentKey = null;
-    }
-  });
-  return { frontmatter, body: match[2] };
-}
-
-function isDraftPost(frontmatter) {
-  return frontmatter.draft === true;
-}
-
-function isoDay(value) {
-  if (!value) return null;
-  const match = String(value).trim().match(/^(\d{4}-\d{2}-\d{2})/);
-  return match ? match[1] : null;
-}
 
 function todayIso() {
   return new Date().toISOString().slice(0, 10);
@@ -107,40 +59,23 @@ const baseUrls = pages.map((page) => ({
   lastmod: sourceLastmod(page.file, '2025-12-04')
 }));
 
+function collectBlogSitemapEntries(dir) {
+  return loadMarkdownPosts(dir || postsDir)
+    .filter((post) => post.published)
+    .sort((a, b) => b.filename.localeCompare(a.filename))
+    .map((post) => ({
+      loc: `https://www.brandiblemg.com/blogs/${post.slug}/`,
+      priority: '0.7',
+      changefreq: 'monthly',
+      lastmod: postLastmod(post.frontmatter, post.filename)
+    }));
+}
+
 let blogPosts = [];
 try {
-  const indexPath = path.join(postsDir, 'index.json');
-  if (fs.existsSync(indexPath)) {
-    const postsIndex = JSON.parse(fs.readFileSync(indexPath, 'utf8'));
-
-    blogPosts = postsIndex
-      .map(postFile => {
-        const mdPath = path.join(postsDir, postFile);
-        if (!fs.existsSync(mdPath)) return null;
-        const content = fs.readFileSync(mdPath, 'utf8');
-        const { frontmatter } = parseFrontmatter(content);
-        if (isDraftPost(frontmatter)) return null;
-
-        const dateMatch = postFile.match(/^(\d{4}-\d{2}-\d{2})-/);
-        const filenameDay = dateMatch ? dateMatch[1] : '2025-12-04';
-        const lastmod = isoDay(frontmatter.updated)
-          || isoDay(frontmatter.updated_at)
-          || isoDay(frontmatter.date_modified)
-          || isoDay(frontmatter.date)
-          || filenameDay;
-        const slug = postFile.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace('.md', '');
-
-        return {
-          loc: `https://www.brandiblemg.com/blogs/${slug}/`,
-          priority: '0.7',
-          changefreq: 'monthly',
-          lastmod
-        };
-      })
-      .filter(Boolean);
-  }
+  blogPosts = collectBlogSitemapEntries(postsDir);
 } catch (error) {
-  console.warn('Warning: Could not read blog posts index:', error.message);
+  console.warn('Warning: Could not read blog posts:', error.message);
 }
 
 const allUrls = [...baseUrls, ...blogPosts];
@@ -156,5 +91,15 @@ ${allUrls.map(url => `  <url>
 </urlset>
 `;
 
-fs.writeFileSync(sitemapPath, sitemapXml, 'utf8');
-console.log(`✅ Generated sitemap with ${allUrls.length} URLs (${blogPosts.length} blog posts)`);
+function writeSitemap() {
+  fs.writeFileSync(sitemapPath, sitemapXml, 'utf8');
+  console.log(`✅ Generated sitemap with ${allUrls.length} URLs (${blogPosts.length} blog posts)`);
+}
+
+if (require.main === module) {
+  writeSitemap();
+}
+
+module.exports = {
+  collectBlogSitemapEntries
+};

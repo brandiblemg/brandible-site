@@ -11,10 +11,11 @@
     "blog:draft": "node Brandible/scripts/draft-blog.js",
     "blog:image": "node Brandible/scripts/blog-image.js",
     "blog:automation": "node Brandible/scripts/blog-automation.js",
-    "test": "node Brandible/scripts/blog-draft/contract-fixtures.js",
+    "test": "node Brandible/scripts/blog-draft/contract-fixtures.js && node Brandible/scripts/blog-prerender-check.js",
     "preview:blog": "node Brandible/scripts/preview-blog.js"
   },
   "dependencies": {
+    "marked": "4.3.0",
     "sharp": "^0.34.5"
   },
   "devDependencies": {

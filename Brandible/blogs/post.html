@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>{{BLOG_POST_TITLE}} | Brandible Marketing Group</title>
+  <title>{{BLOG_POST_TITLE}} | Brandible</title>
   <meta name="description" content="Read our latest blog post on digital marketing, web design, and growing your local business." />
   <meta name="author" content="Brandible! Marketing Group" />
 
@@ -25,6 +25,7 @@
   <link rel="stylesheet" href="../assets/css/style.css" />
   <script defer src="../assets/js/lazy-all.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/marked@4.3.0/marked.min.js"></script>
+  <script defer src="../assets/js/blog-document-title.js"></script>
   <script defer src="../assets/js/blog-post-renderer.js"></script>
   <script defer src="../assets/js/cookie-banner.js"></script>
 
@@ -33,13 +34,13 @@
 
   <meta property="og:site_name" content="Brandible Marketing Group" />
   <meta property="og:type" content="article" />
-  <meta property="og:title" content="{{BLOG_POST_TITLE}} | Brandible Marketing Group" />
+  <meta property="og:title" content="{{BLOG_POST_TITLE}} | Brandible" />
   <meta property="og:description" content="Read our latest blog post on digital marketing, web design, and growing your local business." />
   <meta property="og:image" content="https://www.brandiblemg.com/assets/Brandible.png" />
   <meta property="og:url" content="https://www.brandiblemg.com/blogs/" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="{{BLOG_POST_TITLE}} | Brandible Marketing Group" />
+  <meta name="twitter:title" content="{{BLOG_POST_TITLE}} | Brandible" />
   <meta name="twitter:description" content="Read our latest blog post on digital marketing, web design, and growing your local business." />
   <meta name="twitter:image" content="https://www.brandiblemg.com/assets/Brandible.png" />
 
@@ -168,17 +169,13 @@
           Back to Blog
         </a>
 
-        <div id="blog-post-meta" class="blog-post-meta-slot"></div>
+        <div id="blog-post-meta" class="blog-post-meta-slot"><!-- INJECT_POST_META --></div>
 
-        <!-- H1 in static HTML for SEO/crawlers (no JS required); generator replaces {{BLOG_POST_TITLE}} -->
+        <!-- H1 in static HTML for crawlers. The generator fills the heading text. -->
         <h1 id="blog-post-title" class="blog-post-headline">{{BLOG_POST_TITLE}}</h1>
         <!-- INJECT_STATIC_TOPIC_CLUSTER -->
 
-        <div id="blog-post-content" class="min-h-[400px]">
-          <div class="text-center py-12">
-            <p class="text-slate-500">Loading post...</p>
-          </div>
-        </div>
+        <div id="blog-post-content" class="min-h-[400px]"><!-- INJECT_POST_BODY --></div>
       </div>
     </article>
 
