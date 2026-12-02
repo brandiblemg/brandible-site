@@ -3,11 +3,11 @@ draft: false
 title: "Why Is My Business Not Showing Up on Google? What to Fix First"
 slug: "why-your-business-isnt-showing-up-on-google"
 date: 2026-09-02T00:19:15.067Z
-updated: 2026-12-01T12:00:00.000Z
+updated: 2026-12-02T04:20:00.000Z
 author: "Brandible Team"
 meta_title: "Why Is My Business Not Showing Up on Google? What to Fix First"
-meta_description: "Your business isn't in the results. Check your Google Business Profile, indexing, name-address-phone consistency, reviews, and on-page basics, in that order."
-excerpt: "You searched your service and your town and your business wasn't there. Work through Google Business Profile, indexing, NAP, reviews, and the page itself before you pay for a fix."
+meta_description: "Your business isn't in the Google results. For a New Jersey local business, check your Google Business Profile, indexing, NAP, reviews, and on-page basics, in that order."
+excerpt: "You searched your service and your town and your business wasn't there. For Hunterdon County and other New Jersey businesses, work through Google Business Profile, indexing, NAP, reviews, and the page itself before you pay for a fix."
 category: "SEO"
 featured_image: /assets/blog-images/why-your-business-isnt-showing-up-on-google.webp
 featured_image_alt: "A sculptural, dark matte navy map pin object sitting unlit on a textured physical grid surface."
@@ -15,9 +15,9 @@ featured_image_alt: "A sculptural, dark matte navy map pin object sitting unlit 
 
 You typed what you do and the name of your town into Google. A competitor showed up. You didn't.
 
-That's a specific problem, and it has an order. Fix the foundation before you buy ads or rebuild the whole site.
+That's a specific problem for local businesses in Hunterdon County and across New Jersey, and it has an order. Fix the foundation before you buy ads or rebuild the whole site.
 
-[Local results are mainly based on relevance, distance, and popularity](https://support.google.com/business/answer/7091?hl=en). For a local business, that usually comes down to five things. Work through them in this order.
+[Local results are mainly based on relevance, distance, and popularity](https://support.google.com/business/answer/7091?hl=en). For a service business in a town like [Flemington](/flemington-nj/) or Clinton, that usually comes down to five things. Work through them in this order.
 
 ## 1. Google Business Profile
 
@@ -33,7 +33,7 @@ Then check the plain facts: hours, phone, website, service area, and photos. [Bu
 
 The description is for what you do and who you help. Skip the promotion. [Keep it within 750 characters](https://support.google.com/business/answer/3039617?hl=en).
 
-If you don't have a public storefront, don't invent one. Set the profile up as a service-area business and name the towns you actually serve.
+If you don't have a public storefront, don't invent one. Set the profile up as a service-area business and name the towns you actually serve. If you cover Hunterdon County, list the towns you work in, not only the county name.
 
 ## 2. Indexing and Search Console
 
@@ -78,6 +78,8 @@ Check these on the homepage and on the main service page:
 - Each main service has its own page, instead of one long scroll that tries to cover the whole company.
 - The towns you serve are written in normal sentences, not stuffed into a footer as a keyword list.
 
+If you work in Hunterdon County, name the towns in the same plain way our [Flemington page](/flemington-nj/) does. County-wide language is fine as context. The search is usually a service plus a town.
+
 If the page can't answer what you do, who you help, and how to start, the listing did its job and the page didn't. [What your homepage has to say in the first few seconds](/blogs/homepage-first-impression/) is the short test.
 
 ## What to fix first
@@ -96,20 +98,24 @@ For what SEO means when your customers search a service plus a town, [this is th
 
 ## FAQ
 
-### Why isn't my business showing up on Google?
+### Why is my business not showing up on Google?
 
 Usually a few gaps sit together. The Google Business Profile is missing, unclaimed, or too vague. The website isn't indexed. The name, phone, or service area doesn't match across listings. There are no recent reviews. Or the page never says what you do and where you work. Check them in that order.
 
-### How do I tell if Google has indexed my website?
+### Why doesn't my business show up on Google?
 
-Search `site:yourdomain.com` with your real domain. Then open Google Search Console and run URL Inspection on the homepage. That report tells you whether the URL is on Google.
+It may show up for your business name and still be missing when someone searches the service and the town. Those are different results. Search `site:yourdomain.com` with your real domain, then run URL Inspection in Google Search Console on the homepage. If the page is indexed and you still don't appear for the service search, the issue is relevance, distance, or how complete the profile and the page are, not another indexing request.
 
-### Does my Google Business Profile matter if I already have a website?
+### Why isn't my business showing up when people search for services in my area?
 
-Yes, for local searches. The profile is what shows in Maps and the local results. The website is where someone goes after they want more. If the profile is thin, the site may never get the click.
+Local results depend on relevance, distance, and popularity. If the profile category is too broad, the service area skips the town, or the website never names the place you work, Google has a weaker match for "your service + your town." Put the real category, the towns you serve, and that same service language on the page.
 
-### What should I fix first if I'm not showing up?
+### Why isn't my business showing up on Google Maps?
 
-The Google Business Profile. Claim it, verify it, and finish the category, hours, phone, website, service area, and real photos. Then confirm the site is indexed. Don't start with ads.
+Maps uses the Google Business Profile. If the profile is unverified, unclaimed, or set up with the wrong location type, it may not appear there. [Only verified businesses can show their business info on Maps and Search](https://support.google.com/business/answer/145585?hl=en). If you don't have a storefront, use a service-area profile and name the towns you serve. Don't invent an address to try to get a pin.
 
-If you want someone to look at the profile and the site together, that's part of [Brandible's digital marketing work](/services/digital-marketing/). If you'd rather handle it yourself, the list above is the starting point.
+### Why isn't my business on Google?
+
+First find out what is missing. Search your business name, then search the service and the town, then check Maps. If no profile appears, claim and verify one. If the profile exists but the website doesn't, use Search Console to see whether the site is indexed. If both exist and you still don't show up, work through NAP, reviews, and the on-page basics above.
+
+If you want someone to look at the profile and the site together, that's part of [Brandible's digital marketing work](/services/digital-marketing/) for businesses in Hunterdon County and nearby New Jersey towns. [Get in touch](/contact/) if you want a second set of eyes on it. If you'd rather handle it yourself, the list above is the starting point.
