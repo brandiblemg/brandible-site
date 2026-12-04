@@ -8,12 +8,13 @@
     "build:blog-posts": "cd Brandible && node scripts/generate-blog-posts.js",
     "build:locations": "node Brandible/scripts/generate-location-pages.js",
     "build:cms-site-id": "node Brandible/scripts/inject-cms-site-domain.js",
-    "build": "npm run build:cms-site-id && npm run build:css && npm run build:blog-index && npm run build:blog-posts && npm run build:locations && cd Brandible && node scripts/generate-sitemap.js",
+    "build": "npm run build:cms-site-id && npm run build:css && npm run build:blog-index && npm run build:blog-posts && npm run build:locations && cd Brandible && node scripts/generate-sitemap.js && cd .. && npm run build:prune",
     "blog:draft": "node Brandible/scripts/draft-blog.js",
     "blog:image": "node Brandible/scripts/blog-image.js",
     "blog:automation": "node Brandible/scripts/blog-automation.js",
     "test": "node Brandible/scripts/blog-draft/contract-fixtures.js && node Brandible/scripts/blog-prerender-check.js",
-    "preview:blog": "node Brandible/scripts/preview-blog.js"
+    "preview:blog": "node Brandible/scripts/preview-blog.js",
+    "build:prune": "node tools/prune-publish.js"
   },
   "dependencies": {
     "marked": "4.3.0",
