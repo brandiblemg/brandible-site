@@ -59,7 +59,7 @@ function renderFeatured(post) {
                 <a href="/blogs/${post.slug}/">${title}</a>
               </h2>
               ${excerpt ? `<p class="blog-featured-excerpt">${excerpt}</p>` : ''}
-              <a href="/blogs/${post.slug}/" class="blog-list-read" aria-label="Read: ${title}">
+              <a href="/blogs/${post.slug}/" class="blog-list-read" aria-label="Read article: ${title}">
                 Read article
                 ${READ_ICON}
               </a>

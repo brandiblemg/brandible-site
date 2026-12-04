@@ -201,14 +201,14 @@
     <section class="blog-toolbar" aria-label="Filter blog posts">
       <div class="container mx-auto px-6">
         <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-6 py-4">
-          <div class="faq-cats flex flex-wrap gap-2" role="tablist" aria-label="Blog categories">
-            <button type="button" class="faq-cat blog-filter blog-filter-active cat-active" data-category="all" role="tab" aria-pressed="true">All</button>
-            <button type="button" class="faq-cat blog-filter" data-category="Marketing" role="tab" aria-pressed="false">Marketing</button>
-            <button type="button" class="faq-cat blog-filter" data-category="Web Design" role="tab" aria-pressed="false">Web Design</button>
-            <button type="button" class="faq-cat blog-filter" data-category="SEO" role="tab" aria-pressed="false">SEO</button>
-            <button type="button" class="faq-cat blog-filter" data-category="Social Media" role="tab" aria-pressed="false">Social Media</button>
-            <button type="button" class="faq-cat blog-filter" data-category="Business Tips" role="tab" aria-pressed="false">Business Tips</button>
-            <button type="button" class="faq-cat blog-filter" data-category="Case Studies" role="tab" aria-pressed="false">Case Studies</button>
+          <div class="faq-cats flex flex-wrap gap-2" role="group" aria-label="Blog categories">
+            <button type="button" class="faq-cat blog-filter blog-filter-active cat-active" data-category="all" aria-pressed="true">All</button>
+            <button type="button" class="faq-cat blog-filter" data-category="Marketing" aria-pressed="false">Marketing</button>
+            <button type="button" class="faq-cat blog-filter" data-category="Web Design" aria-pressed="false">Web Design</button>
+            <button type="button" class="faq-cat blog-filter" data-category="SEO" aria-pressed="false">SEO</button>
+            <button type="button" class="faq-cat blog-filter" data-category="Social Media" aria-pressed="false">Social Media</button>
+            <button type="button" class="faq-cat blog-filter" data-category="Business Tips" aria-pressed="false">Business Tips</button>
+            <button type="button" class="faq-cat blog-filter" data-category="Case Studies" aria-pressed="false">Case Studies</button>
           </div>
 
           <label for="blog-search" class="faq-search">
@@ -240,7 +240,7 @@
                 <a href="/blogs/is-social-media-management-worth-it/">Is Paying for Social Media Management Worth It?</a>
               </h2>
               <p class="blog-featured-excerpt">Posting at 11 pm and still not sure it&#039;s doing anything? This breaks down what you actually get from a social media management retainer, what it costs, and when it&#039;s honestly not worth it.</p>
-              <a href="/blogs/is-social-media-management-worth-it/" class="blog-list-read" aria-label="Read: Is Paying for Social Media Management Worth It?">
+              <a href="/blogs/is-social-media-management-worth-it/" class="blog-list-read" aria-label="Read article: Is Paying for Social Media Management Worth It?">
                 Read article
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>

@@ -236,7 +236,7 @@ function createFeaturedPost(post) {
         <a href="/blogs/${post.slug}/">${title}</a>
       </h2>
       ${excerpt ? `<p class="blog-featured-excerpt">${excerpt}</p>` : ''}
-      <a href="/blogs/${post.slug}/" class="blog-list-read" aria-label="Read: ${title}">
+      <a href="/blogs/${post.slug}/" class="blog-list-read" aria-label="Read article: ${title}">
         Read article
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
