@@ -311,7 +311,8 @@
                 <div class="grid sm:grid-cols-2 gap-4">
                   <div>
                     <label for="bk-phone" class="contact-label">Phone Number *</label>
-                    <input id="bk-phone" name="Phone" type="tel" required pattern="[\d\s\-\(\)\+]{7,}" autocomplete="tel" class="contact-input" placeholder="(555) 123-4567" />
+                    <input id="bk-phone" name="Phone" type="tel" required pattern="[\d\s\-\(\)\+]{7,}" autocomplete="tel" class="contact-input" placeholder="(555) 123-4567" aria-describedby="bk-phone-hint" />
+                    <p id="bk-phone-hint" class="mt-1 text-sm text-slate-600">We’ll use your number only to reply to this inquiry.</p>
                   </div>
                   <div>
                     <label for="bk-service" class="contact-label">Service Type *</label>
@@ -388,7 +389,9 @@
             <label for="phoneNumber" class="contact-label">Phone Number *</label>
             <input type="tel" id="phoneNumber" name="Phone Number" required maxlength="25" inputmode="tel"
                    pattern="[\d\s\-\(\)\+]{7,}" title="Use digits, spaces, () - or +"
-                   class="contact-input" placeholder="(555) 123-4567" autocomplete="tel">
+                   class="contact-input" placeholder="(555) 123-4567" autocomplete="tel"
+                   aria-describedby="phoneNumber-hint">
+            <p id="phoneNumber-hint" class="mt-1 text-sm text-slate-600">We’ll use your number only to reply to this inquiry.</p>
           </div>
 
           <div>
@@ -559,6 +562,7 @@
           <div class="flex space-x-6 text-sm text-slate-400">
             <a href="/privacy/" class="hover:text-white transition">Privacy Policy</a>
             <a href="/terms/" class="hover:text-white transition">Terms of Service</a>
+            <a href="/accessibility/" class="hover:text-white transition">Accessibility</a>
           </div>
         </div>
       </div>

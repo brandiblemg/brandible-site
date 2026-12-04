@@ -243,7 +243,9 @@
                 <label for="phone" class="form-label">Phone Number *</label>
                 <input type="tel" id="phone" name="Phone Number" required maxlength="25" inputmode="tel"
                        pattern="[\d\s\-\(\)\+]{7,}" title="Use digits, spaces, () - or +"
-                       class="form-input" placeholder="(555) 123-4567" autocomplete="tel">
+                       class="form-input" placeholder="(555) 123-4567" autocomplete="tel"
+                       aria-describedby="phone-hint">
+                <p id="phone-hint" class="mt-1 text-sm text-slate-600">We’ll use your number only to reply to this inquiry.</p>
               </div>
             </div>
 
@@ -421,6 +423,7 @@
           <div class="flex space-x-6 text-sm text-slate-400">
             <a href="/privacy/" class="hover:text-white transition">Privacy Policy</a>
             <a href="/terms/" class="hover:text-white transition">Terms of Service</a>
+            <a href="/accessibility/" class="hover:text-white transition">Accessibility</a>
           </div>
         </div>
       </div>

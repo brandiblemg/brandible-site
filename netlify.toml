@@ -63,6 +63,12 @@
   force = true
 
 [[redirects]]
+  from = "/accessibility.html"
+  to = "/accessibility/"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/privacy"
   to = "/privacy/"
   status = 301
@@ -70,6 +76,11 @@
 [[redirects]]
   from = "/terms"
   to = "/terms/"
+  status = 301
+
+[[redirects]]
+  from = "/accessibility"
+  to = "/accessibility/"
   status = 301
 
 # ============================================
@@ -226,6 +237,11 @@
 [[redirects]]
   from = "/terms/"
   to = "/terms/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/accessibility/"
+  to = "/accessibility/index.html"
   status = 200
 
 [[redirects]]
