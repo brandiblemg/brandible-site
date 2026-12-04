@@ -605,6 +605,14 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
 
+      // Privacy consent (same wording as the contact form)
+      const bkConsent = document.getElementById('bk-consent');
+      if (bkConsent && !bkConsent.checked) {
+        showToast('Please agree to the privacy policy to book.', false);
+        bkConsent.focus();
+        return;
+      }
+
       // Disable submit button
       submitBtn && (submitBtn.disabled = true);
       spin?.classList.remove('hidden');
