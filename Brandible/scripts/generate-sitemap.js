@@ -68,6 +68,7 @@ const pages = [
   { loc: 'https://www.brandiblemg.com/blogs/', file: 'Brandible/blogs/index.html', priority: '0.8', changefreq: 'weekly' },
   { loc: 'https://www.brandiblemg.com/privacy/', file: 'Brandible/privacy/index.html', priority: '0.3', changefreq: 'yearly' },
   { loc: 'https://www.brandiblemg.com/terms/', file: 'Brandible/terms/index.html', priority: '0.3', changefreq: 'yearly' },
+  { loc: 'https://www.brandiblemg.com/accessibility/', file: 'Brandible/accessibility/index.html', priority: '0.3', changefreq: 'yearly' },
   ...locationPages()
 ];
 
