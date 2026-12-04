@@ -10,7 +10,7 @@ High-level map of core files and their roles.
 - `assets/css/style.css`: Custom CSS tokens/utilities (focus rings, modal anims, helpers).
 - `assets/js/script.js`: Mobile nav, contact form (Netlify), modal controls, FAQ accordion/search, typing animation.
 - `assets/js/lazy-all.js`: Lazy-load defaults for images/iframes/videos and data-bg backgrounds.
-- `assets/images/` and `assets/Brandible.png`: Logos and images.
+- `assets/images/` and `assets/brand/`: Logos, favicons, and the social preview image.
 
 ## Pages
 - `about/index.html`: Company story, mission/values, process, CTA.

@@ -19,7 +19,7 @@ public_folder: "/assets/blog-images" # Public path to media files
 # Site URL for previews and links
 site_url: https://www.brandiblemg.com
 display_url: https://www.brandiblemg.com
-logo_url: https://www.brandiblemg.com/assets/Brandible.png
+logo_url: https://www.brandiblemg.com/assets/brand/logo-full-navy.png
 
 # Collections - easy to add more later
 collections:

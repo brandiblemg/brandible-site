@@ -263,7 +263,7 @@ function renderTown(town, template) {
     TITLE: escapeHtml(town.title),
     DESCRIPTION: escapeHtml(town.description),
     CANONICAL: escapeHtml(url),
-    IMAGE: `${site}/assets/Brandible.png`,
+    IMAGE: `${site}/assets/brand/og-image.png`,
     JSONLD: jsonLd(town),
     TOWN: escapeHtml(town.town),
     EYEBROW: escapeHtml(town.eyebrow),

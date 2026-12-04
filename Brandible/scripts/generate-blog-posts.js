@@ -315,7 +315,7 @@ function buildBlogPostingSchema(frontmatter, body, postUrl, title, description, 
       url: 'https://www.brandiblemg.com/',
       logo: {
         '@type': 'ImageObject',
-        url: 'https://www.brandiblemg.com/assets/Brandible.png'
+        url: 'https://www.brandiblemg.com/assets/brand/logo-full-navy.png'
       }
     },
     mainEntityOfPage: {
@@ -419,7 +419,7 @@ function getCategoryColor(category) {
 // Generate full image URL (paths from CMS are usually absolute on site, e.g. /assets/...)
 function getImageUrl(imagePath) {
   if (!imagePath) {
-    return 'https://www.brandiblemg.com/assets/Brandible.png';
+    return 'https://www.brandiblemg.com/assets/brand/og-image.png';
   }
   if (imagePath.startsWith('http')) {
     return imagePath;

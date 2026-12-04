@@ -15,10 +15,14 @@
   <meta name="author" content="Brandible! Marketing Group" />
 
   <!-- Favicon -->
-  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-  <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
-  <link rel="apple-touch-icon" href="/assets/favicon.ico" />
-  <meta name="msapplication-TileImage" content="/assets/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16.png" />
+  <link rel="icon" href="/assets/brand/favicon.ico" sizes="48x48" />
+  <link rel="shortcut icon" href="/assets/brand/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/apple-touch-icon.png" />
+  <link rel="manifest" href="/assets/brand/site.webmanifest" />
+  <meta name="msapplication-TileImage" content="/assets/brand/icon-192.png" />
+  <meta name="msapplication-TileColor" content="#0D1B3A" />
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
 
   <!-- Fonts: League Spartan (display) + DM Sans (body).
@@ -45,7 +49,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Brandible Marketing Group | Branding &amp; Websites in Hunterdon County, NJ" />
   <meta property="og:description" content="Hunterdon County branding, websites, and marketing. Serving Flemington, Bridgewater, Clinton, Hillsborough, and the rest of Hunterdon and Central NJ." />
-  <meta property="og:image" content="https://www.brandiblemg.com/assets/Brandible.png" />
+  <meta property="og:image" content="https://www.brandiblemg.com/assets/brand/og-image.png" />
   <meta property="og:url" content="https://www.brandiblemg.com/" />
   <meta property="og:locale" content="en_US" />
 
@@ -53,7 +57,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Brandible Marketing Group | Branding &amp; Websites in Hunterdon County, NJ" />
   <meta name="twitter:description" content="Hunterdon County branding, websites, and marketing. Serving Flemington, Bridgewater, Clinton, Hillsborough, and the rest of Hunterdon and Central NJ." />
-  <meta name="twitter:image" content="https://www.brandiblemg.com/assets/Brandible.png" />
+  <meta name="twitter:image" content="https://www.brandiblemg.com/assets/brand/og-image.png" />
 
   <!-- Canonical URL -->
   <link rel="canonical" href="https://www.brandiblemg.com/" />
@@ -82,7 +86,7 @@
       "telephone": "+1-908-948-0156",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://www.brandiblemg.com/assets/Brandible.png"
+        "url": "https://www.brandiblemg.com/assets/brand/logo-full-navy.png"
       },
       "sameAs": [
         "https://www.linkedin.com/company/brandible-marketing-group/",
@@ -99,7 +103,7 @@
     "@type": "LocalBusiness",
     "@id": "https://www.brandiblemg.com/#organization",
     "name": "Brandible Marketing Group",
-    "image": "https://www.brandiblemg.com/assets/Brandible.png",
+    "image": "https://www.brandiblemg.com/assets/brand/logo-full-navy.png",
     "url": "https://www.brandiblemg.com",
     "telephone": "+1-908-948-0156",
     "priceRange": "$$",
@@ -278,7 +282,10 @@
     <nav class="container mx-auto px-6 py-4" aria-label="Primary">
       <div class="flex justify-between items-center">
         <a href="/" aria-label="Brandible Marketing Group home" class="flex items-center">
-          <span class="wordmark text-white text-2xl">Brand<span class="wm-i">i</span>ble<span class="wm-bang">!</span></span>
+          <picture>
+            <source srcset="/assets/brand/wordmark-white.webp" type="image/webp" />
+            <img src="/assets/brand/wordmark-white.png" alt="" width="160" height="29" class="brand-wordmark" loading="eager" decoding="async" />
+          </picture>
           <span class="sr-only">Marketing Group</span>
         </a>
 
@@ -776,7 +783,12 @@
       <div class="grid md:grid-cols-4 gap-8 mb-12">
         <!-- Company Info -->
         <div class="md:col-span-2">
-          <div class="wordmark text-white text-2xl mb-4">Brand<span class="wm-i">i</span>ble<span class="wm-bang">!</span></div>
+          <div class="mb-4">
+            <picture>
+              <source srcset="/assets/brand/wordmark-white.webp" type="image/webp" />
+              <img src="/assets/brand/wordmark-white.png" alt="Brandible" width="160" height="29" class="brand-wordmark" loading="lazy" decoding="async" />
+            </picture>
+          </div>
           <p class="text-slate-400 mb-6 max-w-md">
             Brandible Marketing Group builds high-performing websites, brands, and growth systems for ambitious local businesses in New Jersey.
           </p>
@@ -827,7 +839,7 @@
       <!-- Bottom bar -->
       <div class="border-t border-white/10 pt-8">
         <div class="flex flex-col md:flex-row justify-between items-center">
-          <p class="text-slate-500 text-sm mb-4 md:mb-0">© 2026 <span class="wordmark text-slate-300">Brand<span class="wm-i">i</span>ble<span class="wm-bang">!</span></span> Marketing Group. All rights reserved.</p>
+          <p class="text-slate-500 text-sm mb-4 md:mb-0">© 2026 Brandible Marketing Group. All rights reserved.</p>
           <div class="flex space-x-6 text-sm text-slate-400">
             <a href="/privacy/" class="hover:text-white transition">Privacy Policy</a>
             <a href="/terms/" class="hover:text-white transition">Terms of Service</a>
