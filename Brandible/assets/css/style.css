@@ -1199,6 +1199,13 @@ a.ottorun-inline:focus-visible,
   letter-spacing: -0.025em;
 }
 
+/* Official wordmark image in the header and footer. 160 px meets the 120 px minimum. */
+.brand-wordmark {
+  display: block;
+  width: 160px;
+  height: auto;
+}
+
 /* ----- Wordmark (HTML lockup, replaces raster logo in the nav) ----- */
 .wordmark {
   font-family: var(--font-display);

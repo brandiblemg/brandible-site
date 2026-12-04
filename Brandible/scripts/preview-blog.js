@@ -175,7 +175,7 @@ function insideRoot(absPath) {
 function mapUrlToFile(urlPath) {
   let rel = decodeURIComponent(urlPath.split('?')[0] || '/');
   if (!rel.startsWith('/')) rel = `/${rel}`;
-  if (rel === '/favicon.ico') rel = '/assets/favicon.ico';
+  if (rel === '/favicon.ico') rel = '/assets/brand/favicon.ico';
   if (rel.endsWith('/')) rel += 'index.html';
   else if (!path.extname(rel)) {
     const asDir = `${rel}/index.html`;

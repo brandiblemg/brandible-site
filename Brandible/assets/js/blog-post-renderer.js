@@ -568,7 +568,7 @@ function addArticleSchema(frontmatter, postFile, body) {
   const slug = postFile.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace('.md', '');
   const postUrl = `https://www.brandiblemg.com/blogs/${slug}/`;
 
-  const schemaImage = socialImageUrl(frontmatter) || 'https://www.brandiblemg.com/assets/Brandible.png';
+  const schemaImage = socialImageUrl(frontmatter) || 'https://www.brandiblemg.com/assets/brand/og-image.png';
   const schemaDescription =
     frontmatter.meta_description ||
     frontmatter.excerpt ||
@@ -601,7 +601,7 @@ function addArticleSchema(frontmatter, postFile, body) {
       url: 'https://www.brandiblemg.com/',
       logo: {
         '@type': 'ImageObject',
-        url: 'https://www.brandiblemg.com/assets/Brandible.png'
+        url: 'https://www.brandiblemg.com/assets/brand/logo-full-navy.png'
       }
     },
     mainEntityOfPage: {

@@ -281,5 +281,5 @@
 
 [[redirects]]
   from = "/favicon.ico"
-  to = "/assets/favicon.ico"
+  to = "/assets/brand/favicon.ico"
   status = 200
