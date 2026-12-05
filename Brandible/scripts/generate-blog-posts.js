@@ -419,7 +419,7 @@ function getCategoryColor(category) {
 // Generate full image URL (paths from CMS are usually absolute on site, e.g. /assets/...)
 function getImageUrl(imagePath) {
   if (!imagePath) {
-    return 'https://www.brandiblemg.com/assets/brand/og-image-v2.png';
+    return 'https://www.brandiblemg.com/assets/brand/og-image-v3.jpg';
   }
   if (imagePath.startsWith('http')) {
     return imagePath;
