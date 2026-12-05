@@ -24,14 +24,14 @@
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Blog Post — Brandible! Marketing Group" />
   <meta property="og:description" content="Read our latest blog post on digital marketing, web design, and growing your local business." />
-  <meta property="og:image" content="https://www.brandiblemg.com/assets/brand/og-image.png" />
+  <meta property="og:image" content="https://www.brandiblemg.com/assets/brand/og-image-v2.png" />
   <meta property="og:url" content="https://www.brandiblemg.com/blogs/[slug]/" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Blog Post — Brandible! Marketing Group" />
   <meta name="twitter:description" content="Read our latest blog post on digital marketing, web design, and growing your local business." />
-  <meta name="twitter:image" content="https://www.brandiblemg.com/assets/brand/og-image.png" />
+  <meta name="twitter:image" content="https://www.brandiblemg.com/assets/brand/og-image-v2.png" />
 
   <!-- Canonical URL -->
   <link rel="canonical" href="https://www.brandiblemg.com/blogs/[slug]/" />
