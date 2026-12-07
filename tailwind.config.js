@@ -23,8 +23,8 @@ module.exports = {
         cloud: '#F5F7FA',
       },
       fontFamily: {
-        display: ['"League Spartan"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        sans: ['"DM Sans"', 'ui-sans-serif', 'system-ui', '-apple-system', '"Segoe UI"', 'sans-serif'],
+        display: ['"League Spartan"', '"League Spartan Fallback"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        sans: ['"DM Sans"', '"DM Sans Fallback"', 'ui-sans-serif', 'system-ui', '-apple-system', '"Segoe UI"', 'sans-serif'],
       },
     },
   },

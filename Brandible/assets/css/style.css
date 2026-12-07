@@ -27,8 +27,8 @@
      The AA orange above drops to ~3.9:1, which fails for the 14px copyright lockup. */
   --brand-orange-bright: #F97316;
   --brand-cloud:       #F5F7FA;
-  --font-display:      'League Spartan', ui-sans-serif, system-ui, sans-serif;
-  --font-body:         'DM Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display:      'League Spartan', 'League Spartan Fallback', ui-sans-serif, system-ui, sans-serif;
+  --font-body:         'DM Sans', 'DM Sans Fallback', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   /* Legacy hero gradient (still used by older pages) */
   --hero-from: #C084FC;  /* purple-400 */
@@ -37,8 +37,124 @@
 }
 
 /* ---------- Fonts ----------
-   Syne (display) + DM Sans (body) load from Google Fonts on redesigned pages
-   with display=swap; pages that don't load them fall back to the system stack. */
+   Self-hosted League Spartan (display) and DM Sans (body), OFL-licensed.
+   Files live in /assets/fonts/ (Fontsource variable latin/latin-ext cuts).
+   Metric-matched Arial/Liberation fallbacks keep glyphs from shifting
+   the layout when the custom files arrive (font-display: swap). */
+
+@font-face {
+  font-family: 'League Spartan';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/assets/fonts/league-spartan-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'League Spartan';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/assets/fonts/league-spartan-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+  src: url('/assets/fonts/dm-sans-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+  src: url('/assets/fonts/dm-sans-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'DM Sans';
+  font-style: italic;
+  font-weight: 100 1000;
+  font-display: swap;
+  src: url('/assets/fonts/dm-sans-latin-italic.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Metric-matched fallbacks (Arial / Liberation Sans). Values computed
+   from average A–Z/a–z advance widths plus typo ascent/descent. */
+@font-face {
+  font-family: 'League Spartan Fallback';
+  src: local('Arial Bold'), local('Arial'), local('Liberation Sans Bold'), local('Liberation Sans');
+  font-weight: 800;
+  font-style: normal;
+  size-adjust: 93.009%;
+  ascent-override: 83.137%;
+  descent-override: 111.619%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'League Spartan Fallback';
+  src: local('Arial Bold'), local('Arial'), local('Liberation Sans Bold'), local('Liberation Sans');
+  font-weight: 900;
+  font-style: normal;
+  size-adjust: 94.893%;
+  ascent-override: 81.486%;
+  descent-override: 109.403%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'DM Sans Fallback';
+  src: local('Arial'), local('Liberation Sans');
+  font-weight: 400;
+  font-style: normal;
+  size-adjust: 98.995%;
+  ascent-override: 110.692%;
+  descent-override: 147.770%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'DM Sans Fallback';
+  src: local('Arial'), local('Liberation Sans');
+  font-weight: 500;
+  font-style: normal;
+  size-adjust: 101.006%;
+  ascent-override: 108.489%;
+  descent-override: 144.829%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'DM Sans Fallback';
+  src: local('Arial Bold'), local('Arial'), local('Liberation Sans Bold'), local('Liberation Sans');
+  font-weight: 600;
+  font-style: normal;
+  size-adjust: 98.480%;
+  ascent-override: 111.271%;
+  descent-override: 148.543%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'DM Sans Fallback';
+  src: local('Arial Bold'), local('Arial'), local('Liberation Sans Bold'), local('Liberation Sans');
+  font-weight: 700;
+  font-style: normal;
+  size-adjust: 100.236%;
+  ascent-override: 109.322%;
+  descent-override: 145.941%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'DM Sans Fallback';
+  src: local('Arial Italic'), local('Arial'), local('Liberation Sans Italic'), local('Liberation Sans');
+  font-weight: 400;
+  font-style: italic;
+  size-adjust: 98.995%;
+  ascent-override: 110.692%;
+  descent-override: 147.770%;
+  line-gap-override: 0%;
+}
 
 /* ---------- Global polish ---------- */
 html{ scroll-behavior:smooth; }
@@ -626,8 +742,10 @@ a.local-link:hover { color: #0A1633; }
 }
 .services-hero-watermark {
   position: absolute;
+  left: 0;
   right: -2%;
-  bottom: -0.12em;
+  bottom: 0;
+  height: 1em;
   font-family: var(--font-display);
   font-weight: 900;
   font-size: clamp(6rem, 18vw, 16rem);
@@ -637,6 +755,8 @@ a.local-link:hover { color: #0A1633; }
   user-select: none;
   pointer-events: none;
   white-space: nowrap;
+  text-align: right;
+  transform: translateY(0.12em);
 }
 .services-hero-headline {
   font-family: var(--font-display);
@@ -1235,8 +1355,10 @@ footer.bg-navy-950 .text-slate-500 {
 /* Oversized ghost wordmark builds the brand "world" behind the content */
 .hero-watermark {
   position: absolute;
+  left: 0;
   right: -2%;
-  bottom: -0.18em;
+  bottom: 0;
+  height: 1em;
   font-family: var(--font-display);
   font-weight: 900;
   font-size: clamp(8rem, 24vw, 22rem);
@@ -1246,6 +1368,9 @@ footer.bg-navy-950 .text-slate-500 {
   user-select: none;
   pointer-events: none;
   white-space: nowrap;
+  text-align: right;
+  /* Hang off the bottom edge without letting font swap move the box. */
+  transform: translateY(0.18em);
 }
 
 /* Orange burst motif (derived from the "i" dot / exclamation) */
