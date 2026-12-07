@@ -25,15 +25,9 @@
   <meta name="msapplication-TileColor" content="#0D1B3A" />
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
 
-  <!-- Fonts: League Spartan (display) + DM Sans (body).
-       Loaded as print media so the Google stylesheet is not render-blocking;
-       onload promotes it once it has arrived. display=swap is in the URL. -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=League+Spartan:wght@800;900&display=swap" media="print" onload="this.media='all'">
-  <noscript>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=League+Spartan:wght@800;900&display=swap">
-  </noscript>
+  <!-- Fonts are self-hosted in style.css. Preload the latin files used above the fold. -->
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/league-spartan-latin.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/dm-sans-latin.woff2" crossorigin />
 
   <!-- Preload critical CSS -->
   <link rel="preload" as="style" href="assets/css/tailwind.css" />

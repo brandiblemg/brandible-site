@@ -714,7 +714,8 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
     window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
+    /* Don't measure or translate the hero on first paint — that forced a
+       reflow (script.js getBoundingClientRect) during load. */
   })();
 
   /* ===========================
