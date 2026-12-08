@@ -1,0 +1,41 @@
+{
+  "source_post_path": "Brandible/blogs/posts/2026-12-08-online-marketing-hunterdon-county.md",
+  "slug": "online-marketing-hunterdon-county",
+  "visual_brief": {
+    "thesis": "Successful local online marketing requires establishing a solid, functional website foundation before spending money on traffic and expansion channels.",
+    "subject": "A tactile 3D still-life featuring a set of matte geometric building blocks on a smooth dark slate surface. A single central cornerstone block is illuminated from within with a warm orange light, firmly anchored as the base, while unlit matte navy blocks sit neatly adjacent, representing the step-by-step sequence of building a marketing system.",
+    "composition": "Centered single-subject composition with a wide hero framing. The illuminated foundational block sits directly in the center foreground with shallow depth of field, surrounded by generous negative navy space.",
+    "mood": "Methodical, deliberate, quiet, premium 3D editorial still-life.",
+    "avoid": [
+      "text",
+      "words",
+      "letters",
+      "logos",
+      "Brandible logo",
+      "maps",
+      "Hunterdon County outlines",
+      "fake UI",
+      "website screenshots",
+      "laptops",
+      "computer monitors",
+      "people",
+      "handshakes",
+      "charts"
+    ],
+    "color_notes": "Deep navy background (#060D1F and #0A1633). Strong warm orange accent light (#F97316) emitting only from the foundational block. Subtle electric blue (#2563EB) rim lighting highlights the edges of the unlit navy blocks. Soft cool white (#F5F7FA) ambient key light.",
+    "center_safe": "All geometric blocks are tightly clustered within the center 60% of the frame, ensuring ample dark negative space on all sides so a 16:10 crop will not slice off any part of the subject."
+  },
+  "final_generation_prompt": "Create one original Brandible blog featured image.\nQuiet tactile still-life. Slightly 3D physical objects. Matte materials. Soft directional light.\nNavy field (#0A1633 / #060D1F) with orange accent (#F97316). Electric blue only sparingly.\nNo typography. No logos. No fake UI. No stock photography tropes.\nGenerate as a 2K 16:9 landscape. Important subject stays in the center 70% horizontally and vertically, with breathing room on every edge, because the image will later be cropped to 16:10.\nThesis: Successful local online marketing requires establishing a solid, functional website foundation before spending money on traffic and expansion channels.\nSubject: A tactile 3D still-life featuring a set of matte geometric building blocks on a smooth dark slate surface. A single central cornerstone block is illuminated from within with a warm orange light, firmly anchored as the base, while unlit matte navy blocks sit neatly adjacent, representing the step-by-step sequence of building a marketing system.\nComposition: Centered single-subject composition with a wide hero framing. The illuminated foundational block sits directly in the center foreground with shallow depth of field, surrounded by generous negative navy space.\nMood: Methodical, deliberate, quiet, premium 3D editorial still-life.\nColor: Deep navy background (#060D1F and #0A1633). Strong warm orange accent light (#F97316) emitting only from the foundational block. Subtle electric blue (#2563EB) rim lighting highlights the edges of the unlit navy blocks. Soft cool white (#F5F7FA) ambient key light.\nCenter-safe: All geometric blocks are tightly clustered within the center 60% of the frame, ensuring ample dark negative space on all sides so a 16:10 crop will not slice off any part of the subject.\nDo not appear:\n- readable text, headlines, captions, watermarks, or typography\n- Brandible logo, wordmark, or letter B\n- fake Google, Meta, Ads, or Search UI and readable screenshots\n- generic corporate stock: handshakes, laptops on white desks, smiling teams\n- cyberpunk, cartoon, or glossy AI-glass people\n- text\n- words\n- letters\n- logos\n- Brandible logo\n- maps\n- Hunterdon County outlines\n- fake UI\n- website screenshots\n- laptops\n- computer monitors\n- people\n- handshakes\n- charts\nOutput the image only. Do not render words in the picture.",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-image",
+  "generated_at": "2026-12-08T11:28:35.663Z",
+  "generation_mode": "new",
+  "regeneration_notes": null,
+  "final_dimensions": {
+    "width": 1920,
+    "height": 1200
+  },
+  "final_byte_size": 24332,
+  "final_image_path": "Brandible/assets/blog-images/online-marketing-hunterdon-county.webp",
+  "licensing": "Original AI-generated imagery created under the provider's API terms, with generation provenance recorded."
+}
