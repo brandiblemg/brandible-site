@@ -1,0 +1,107 @@
+{
+  "post": "2026-12-08-online-marketing-hunterdon-county.md",
+  "topic_id": "21",
+  "generated_at": "2026-12-08T11:28:08.917Z",
+  "facts_last_verified": "2026-12-01",
+  "research": {
+    "needed": false,
+    "skipped_reason": "Topic does not require outside facts. Use first-party facts, opinion, and hypotheticals only.",
+    "queries": [],
+    "retrieved_at": "2026-12-08T11:26:32.398Z"
+  },
+  "sources": [],
+  "allowed_claims": [],
+  "claim_tokens_used": [],
+  "approved_first_party_numbers": {
+    "money": [
+      0.19,
+      4.02,
+      400,
+      500,
+      600,
+      750,
+      1500,
+      2000,
+      5000,
+      10000
+    ],
+    "percents": [
+      15,
+      95
+    ],
+    "counts": [
+      2,
+      12,
+      13,
+      37,
+      74,
+      250,
+      968,
+      1963,
+      72309
+    ],
+    "timelines": [
+      "2–4 weeks",
+      "30 days"
+    ]
+  },
+  "claims": [
+    {
+      "claim": "A local service business without a complete, accurate Google Business Profile is harder to find in map and local search results for nearby customers.",
+      "kind": "opinion"
+    },
+    {
+      "claim": "For local service businesses, search intent typically drives higher-priority starting action than social media audience building.",
+      "kind": "opinion"
+    },
+    {
+      "claim": "Paid ad visibility stops when spend stops; organic search and content can continue to generate traffic without ongoing per-click cost.",
+      "kind": "opinion"
+    },
+    {
+      "claim": "Running paid ads before the website can convert visitors tends to produce poor return on ad spend.",
+      "kind": "opinion"
+    },
+    {
+      "claim": "Inconsistent posting on social media can undermine trust with people who were referred to a business and look it up before reaching out.",
+      "kind": "opinion"
+    },
+    {
+      "claim": "A sequence of site and profile foundation first, then search presence, then paid ads is Brandible's recommended approach for local businesses starting online marketing.",
+      "kind": "first_party"
+    }
+  ],
+  "repairs": [
+    {
+      "round": 1,
+      "code": "V5_UNLABELED_FIRST_PARTY",
+      "action": "attributed_first_party",
+      "reason": "label approved first-party figure as Brandible"
+    },
+    {
+      "round": 1,
+      "code": "V9_QUANTIFIER",
+      "action": "deleted_segment",
+      "reason": "unsupported quantifier"
+    },
+    {
+      "round": 1,
+      "code": "V10_OTHER",
+      "action": "unwrapped_duplicate_internal_link",
+      "reason": "duplicate internal link /services/digital-marketing/"
+    },
+    {
+      "round": 1,
+      "code": "V10_OTHER",
+      "action": "normalized_em_dash",
+      "reason": "em dash"
+    },
+    {
+      "round": 2,
+      "code": "V9_QUANTIFIER",
+      "action": "deleted_segment",
+      "reason": "unsupported quantifier"
+    }
+  ],
+  "internal_links_catalog_note": "Internal URLs in the article must come from the approved catalog of live posts, services, and core pages."
+}
