@@ -1,0 +1,110 @@
+{
+  "slug": "bridgewater-nj",
+  "town": "Bridgewater",
+  "title": "Marketing & Web Design in Bridgewater, NJ | Brandible",
+  "description": "Marketing, web design, and branding for Bridgewater Township small businesses. Home-based in Flemington; we meet clients at their business or online.",
+  "eyebrow": "Bridgewater, NJ",
+  "h1": "Marketing and web design in Bridgewater.",
+  "heroLead": "Bridgewater is a township in Somerset County, not a borough with one downtown. Brandible helps small businesses there with marketing, websites, and branding. We are home-based in Flemington Borough, with no storefront, and meet clients at their business or online.",
+  "sections": [
+    {
+      "type": "prose",
+      "id": "place",
+      "kicker": "The township",
+      "heading": "Bridgewater is a township with several markets, not one Main Street.",
+      "paragraphs": [
+        "Bridgewater Township’s 2025 comprehensive master plan describes a large suburban township in the center of Somerset County. Major highway access includes U.S. Routes 22, 202, and 202/206, plus Interstates 287 and 78. Those corridors carry most of the retail, office, and service traffic. A customer who searches Bridgewater may mean the mall corridor, a highway strip, or a quieter neighborhood. Say which one you serve.",
+        "The same plan maps neighborhoods with different roles. Green Knoll, in the central township, includes Bridgewater Commons, office parks, and retail along Routes 22 and 202, plus the municipal complex. Martinsville, in the northeast near Warren and Bernards Townships, is mostly residential, with a small commercial center on Washington Valley Road and its own post office. Name the corridor or neighborhood you serve.",
+        "Somerset County and the State Plan treat part of Bridgewater, with Somerville and Raritan, as a Regional Center focused generally along Route 22. The township’s Regional Center Core is the commercial center for shopping, services, and employment. If you also draw from Somerville, Raritan, Bound Brook, or Branchburg, list those places. If you only work inside the township, say that.",
+        "The first screen of the homepage should say what you do, where you do it, and how to start. Use the same business name on the website and on your Google Business Profile. If you go to the customer instead of meeting them at a counter, say so, and do not publish a street address you do not have. Put the phone number where a thumb can reach it. Name the job. “Quality service in Bridgewater” does not tell anyone what you do."
+      ]
+    },
+    {
+      "type": "services",
+      "id": "services",
+      "kicker": "Services",
+      "heading": "Marketing, a website, and a brand, separately or together.",
+      "intro": "These can be one project or several. There are no long contracts.",
+      "items": [
+        {
+          "href": "/services/web-design/",
+          "name": "Web Design & Development",
+          "text": "A site built around the jobs you want and the places you cover, with a clear way to call or book. Most website projects take 2–4 weeks from start to launch, depending on complexity, page count, and how fast content and feedback come back. A simple landing page can be faster. A more complex site can take longer."
+        },
+        {
+          "href": "/services/digital-marketing/",
+          "name": "Digital Marketing",
+          "text": "Search engine marketing, internet advertising, and email, reported against calls and leads. In Bridgewater that starts with the phrases people use when they add a town or corridor to the search."
+        },
+        {
+          "href": "/services/branding/",
+          "name": "Branding & Identity",
+          "text": "A logo, colors, type, and a short guide so the site, the Google profile, and your posts match. A corridor retailer and a business that drives to the customer need different systems. Both need one they will use."
+        },
+        {
+          "href": "/services/media-management/",
+          "name": "Media Management",
+          "text": "Planning, design, captions, and scheduling so social posts stay current without you living in the apps."
+        },
+        {
+          "href": "/services/ai/",
+          "name": "OttoRun",
+          "text": "Missed calls, unwritten blogs, and leads that go cold. OttoDesk, OttoBlog, and OttoFollow handle that recurring work for Central New Jersey service businesses."
+        }
+      ]
+    },
+    {
+      "type": "prose",
+      "id": "start",
+      "kicker": "Getting started",
+      "heading": "A 30-minute call, then a scoped plan.",
+      "paragraphs": [
+        "Book a [free 30-minute consultation](/contact/#book-call) or send a message from the [contact page](/contact/). We reply within 24 hours on business days, usually sooner. The call covers the business, what is in the way, and whether we are a fit. You leave with practical recommendations you can use either way. There is no pitch deck and no obligation.",
+        "Bring the job you want more of and the towns or corridors you will actually cover. You do not need a finished brief. If the first project is a website, plan on that 2–4 week range and on being available for content and feedback. Branding and marketing are scoped on the same call. You get a scoped recommendation and a transparent quote, not a mystery retainer."
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Do you have an office in Bridgewater?",
+      "answer": "No. Brandible is home-based in Flemington Borough, with no storefront. We meet Bridgewater clients at their business or online, and we also serve Hunterdon, Somerset, and Morris counties."
+    },
+    {
+      "question": "Which places around Bridgewater do you cover?",
+      "answer": "Hunterdon, Somerset, and Morris counties, including Bridgewater, Flemington, Clinton, Hillsborough, Somerville, Raritan, Bound Brook, Branchburg, Whitehouse Station, Lebanon, Readington, and Lambertville."
+    },
+    {
+      "question": "How do we get started?",
+      "answer": "Book a free 30-minute consultation, or write to us through the contact page. We reply within 24 hours on business days, usually sooner. You get a look at your goals and a clear next step, with no obligation."
+    },
+    {
+      "question": "How long does a website take?",
+      "answer": "Most website projects take 2–4 weeks from start to launch. Timing depends on complexity, the number of pages, and how quickly we receive your content and feedback. A simple landing page can be faster. An online store or a more complex site can take longer."
+    },
+    {
+      "question": "Do we have to hire you for every service?",
+      "answer": "No. You can start with web design, branding, digital marketing, media management, or OttoRun, or combine them. Work is scoped to the goal. There are no long contracts."
+    }
+  ],
+  "cta": {
+    "kicker": "Ready when you are",
+    "heading": "Tell us what you want Bridgewater customers to see.",
+    "text": "A free consultation and a clear next step. We are home-based in Flemington, with no storefront, and meet clients at their business or online.",
+    "primary": { "href": "/contact/#book-call", "label": "Book a free consultation" },
+    "secondary": { "href": "/contact/", "label": "Contact us" }
+  },
+  "sources": [
+    {
+      "publisher": "Township of Bridgewater",
+      "title": "2025 Bridgewater Township Comprehensive Master Plan, adopted September 30, 2025",
+      "url": "https://www.bridgewaternj.gov/government/documents/resident-forms/department-documents/planning/master-plan-amendment-and-re-examination-reports/1356-2025-bridgewater-township-comprehensive-master-plan/file",
+      "usedFor": "Township in the center of Somerset County; major highway access via U.S. Routes 22, 202, and 202/206 plus Interstates 287 and 78; Green Knoll commercial uses including Bridgewater Commons, office parks, and retail on Routes 22 and 202 plus the municipal complex; Martinsville as a predominantly residential northeastern neighborhood with a small commercial center on Washington Valley Road and its own post office; Somerset County Regional Center partnership with Somerville and Raritan along Route 22; Bridgewater Regional Center Core as the commercial center for shopping, services, and employment."
+    },
+    {
+      "publisher": "Township of Bridgewater",
+      "title": "Official township website",
+      "url": "https://www.bridgewaternj.gov/",
+      "usedFor": "Confirms Bridgewater is a New Jersey township with its own municipal government and planning documents."
+    }
+  ]
+}

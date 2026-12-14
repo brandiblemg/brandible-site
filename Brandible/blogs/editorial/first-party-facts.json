@@ -97,7 +97,8 @@
     { "url": "/contact/#book-call", "label": "Book a call", "use_when": "Consult CTA when a service page is not the right next step." },
     { "url": "/portfolio/", "label": "Portfolio", "use_when": "Reader needs to see the work." },
     { "url": "/faqs/", "label": "FAQs", "use_when": "The article goes deeper than a FAQ already on the site." },
-    { "url": "/flemington-nj/", "label": "Flemington, NJ", "use_when": "Local Hunterdon County posts. The Flemington town page. Link it once when the topic names it." }
+    { "url": "/flemington-nj/", "label": "Flemington, NJ", "use_when": "Local Hunterdon County posts. The Flemington town page. Link it once when the topic names it." },
+    { "url": "/bridgewater-nj/", "label": "Bridgewater, NJ", "use_when": "Local Somerset County posts. The Bridgewater town page. Link it once when the topic names Bridgewater or Somerset commercial corridors." }
   ],
   "examples": {
     "doorstep_detailer": {
