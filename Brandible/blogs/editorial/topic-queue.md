@@ -329,7 +329,7 @@ Rules for every post in this series:
 - No invented local facts: no population figures, business counts, local events, landmarks, or statements about named local competitors.
 - No numbers or prices beyond the approved allowlist and what the site already shows.
 - Do not mention clients by name. Do not describe The Doorstep Detailer as a client.
-- Town links: Flemington is the only town page live today. Bridgewater, Clinton and Hillsborough are added to the link catalog and to these topics once each page is live. Never link a town page that is not live.
+- Town links: Flemington and Bridgewater town pages are live. Clinton and Hillsborough are added to the link catalog and to these topics once each page is live. Never link a town page that is not live. Keep scheduled topic Town link fields as written unless Mike asks to retarget a future post.
 
 ### 21 — Online Marketing in Hunterdon County: Where a Small Business Should Start
 
