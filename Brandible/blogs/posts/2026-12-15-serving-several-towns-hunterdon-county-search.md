@@ -14,7 +14,7 @@ featured_image_alt: "A matte navy 3D map of city blocks, with blue lines linking
 
 If you serve more than one town, you've probably wondered why the phone rings from some areas and goes quiet from others.
 
-It's not random. Local search is built around geography and relevance. If your website and your Google presence don't clearly say where you work, search engines fill in the blanks. And they usually fill them in wrong.
+It's not random. Local search is built around geography and relevance. If your website and your Google presence don't clearly say where you work, search engines have to fill in the blanks on their own.
 
 Here's what's actually happening, and what you can do about it.
 
@@ -42,7 +42,7 @@ Showing up in local search for a town you serve takes a few things working toget
 
 A lot of service businesses try to shortcut this by listing a second address in a town they serve. A PO box, a co-working space, a family member's house. This is a shortcut that tends to backfire.
 
-Google is better at catching inconsistencies than it used to be. A business with an address it can't verify, photos it can't match, and no real local footprint can get flagged or suspended. The risk isn't worth it.
+A business with an address it can't verify, photos it can't match, and no real local footprint can get flagged or suspended. The risk isn't worth it.
 
 You don't need a physical address in every town you serve. You need to make clear, credible, honest signals that you work there. That's a different job, and it's one you can actually do.
 
@@ -75,7 +75,7 @@ You don't have to build everything at once. Start with the towns where you want 
 
 ## The Consistency Problem Nobody Talks About
 
-Search engines cross-reference your business information across your website, your Google Business Profile, and other places your name and phone number appear online. When those signals are inconsistent, your rankings suffer.
+Search engines cross-reference your business information across your website, your Google Business Profile, and other places your name and phone number appear online. When those signals are inconsistent, it can negatively affect your local rankings.
 
 If your website lists your phone number one way and an old directory lists it another way, that's a trust signal going the wrong direction. Same with your business name. Same with the towns you say you serve.
 
