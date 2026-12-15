@@ -14,7 +14,7 @@ featured_image_alt: "A matte navy 3D map of city blocks, with blue lines linking
 
 If you serve more than one town, you've probably wondered why the phone rings from some areas and goes quiet from others.
 
-It's not random. Local search is built around geography and relevance. If your website and your Google presence don't clearly say where you work, search engines have to fill in the blanks on their own.
+It's not random. Local search is built around geography and relevance. If your website and your Google presence don't clearly say where you work, search engines fill in the blanks, and they can fill them in wrong.
 
 Here's what's actually happening, and what you can do about it.
 
