@@ -1,5 +1,5 @@
 ---
-draft: true
+draft: false
 title: "Serving Several Towns? How to Show Up in Search Across Hunterdon County"
 slug: "serving-several-towns-hunterdon-county-search"
 date: 2026-12-15T13:36:05.307Z
@@ -9,7 +9,7 @@ meta_description: "Your business serves multiple towns in Hunterdon County. Here
 excerpt: "If you serve multiple towns in Hunterdon County, showing up in search for each one takes more than a footer list. Here's what actually works."
 category: "SEO"
 featured_image: /assets/blog-images/serving-several-towns-hunterdon-county-search.webp
-featured_image_alt: "A tactile matte navy top-down map-table with small."
+featured_image_alt: "A matte navy 3D map of city blocks, with blue lines linking glowing orange points."
 ---
 
 If you serve more than one town, you've probably wondered why the phone rings from some areas and goes quiet from others.
