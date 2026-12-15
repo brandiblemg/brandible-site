@@ -1,0 +1,37 @@
+{
+  "source_post_path": "Brandible/blogs/posts/2026-12-15-serving-several-towns-hunterdon-county-search.md",
+  "slug": "serving-several-towns-hunterdon-county-search",
+  "visual_brief": {
+    "thesis": "Serving multiple nearby towns effectively requires distinct, illuminated location nodes across a connected geographic cluster rather than relying on a single central point.",
+    "subject": "A tactile matte navy top-down map-table with small, clean geometric architectural blocks representing neighboring towns. Multiple interconnected location blocks glow softly with warm orange light nodes along fine electric-blue embedded pathways.",
+    "composition": "Centered medium shot focused on a cluster of interconnected geometric town blocks. Generous dark navy negative space frames the object, shallow depth of field focusing on the primary lit nodes.",
+    "mood": "Quiet, tactical, precise, premium editorial still-life.",
+    "avoid": [
+      "text",
+      "readable labels",
+      "town names",
+      "brand logo",
+      "fake Google Maps UI",
+      "screen interface",
+      "people",
+      "handshake",
+      "cartoony icons",
+      "map pin letters"
+    ],
+    "color_notes": "Deep navy base field (#060D1F and #0F2149). Structure lines in electric blue (#2563EB). Warm orange accent lighting (#F97316) emanating from active location nodes. Crisp cool white (#F5F7FA) directional rim light.",
+    "center_safe": "The interconnected node cluster is tightly grouped within the center 70% of the frame, ensuring no key objects are cut when cropped to 16:10."
+  },
+  "final_generation_prompt": "Create one original Brandible blog featured image.\nQuiet tactile still-life. Slightly 3D physical objects. Matte materials. Soft directional light.\nNavy field (#0A1633 / #060D1F) with orange accent (#F97316). Electric blue only sparingly.\nNo typography. No logos. No fake UI. No stock photography tropes.\nGenerate as a 2K 16:9 landscape. Important subject stays in the center 70% horizontally and vertically, with breathing room on every edge, because the image will later be cropped to 16:10.\nThesis: Serving multiple nearby towns effectively requires distinct, illuminated location nodes across a connected geographic cluster rather than relying on a single central point.\nSubject: A tactile matte navy top-down map-table with small, clean geometric architectural blocks representing neighboring towns. Multiple interconnected location blocks glow softly with warm orange light nodes along fine electric-blue embedded pathways.\nComposition: Centered medium shot focused on a cluster of interconnected geometric town blocks. Generous dark navy negative space frames the object, shallow depth of field focusing on the primary lit nodes.\nMood: Quiet, tactical, precise, premium editorial still-life.\nColor: Deep navy base field (#060D1F and #0F2149). Structure lines in electric blue (#2563EB). Warm orange accent lighting (#F97316) emanating from active location nodes. Crisp cool white (#F5F7FA) directional rim light.\nCenter-safe: The interconnected node cluster is tightly grouped within the center 70% of the frame, ensuring no key objects are cut when cropped to 16:10.\nDo not appear:\n- readable text, headlines, captions, watermarks, or typography\n- Brandible logo, wordmark, or letter B\n- fake Google, Meta, Ads, or Search UI and readable screenshots\n- generic corporate stock: handshakes, laptops on white desks, smiling teams\n- cyberpunk, cartoon, or glossy AI-glass people\n- text\n- readable labels\n- town names\n- brand logo\n- fake Google Maps UI\n- screen interface\n- people\n- handshake\n- cartoony icons\n- map pin letters\nOutput the image only. Do not render words in the picture.",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-image",
+  "generated_at": "2026-12-15T13:36:27.330Z",
+  "generation_mode": "new",
+  "regeneration_notes": null,
+  "final_dimensions": {
+    "width": 1920,
+    "height": 1200
+  },
+  "final_byte_size": 73212,
+  "final_image_path": "Brandible/assets/blog-images/serving-several-towns-hunterdon-county-search.webp",
+  "licensing": "Original AI-generated imagery created under the provider's API terms, with generation provenance recorded."
+}

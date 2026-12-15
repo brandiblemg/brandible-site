@@ -1,0 +1,84 @@
+{
+  "post": "2026-12-15-serving-several-towns-hunterdon-county-search.md",
+  "topic_id": "24",
+  "generated_at": "2026-12-15T13:36:05.308Z",
+  "facts_last_verified": "2026-12-01",
+  "research": {
+    "needed": false,
+    "skipped_reason": "Topic does not require outside facts. Use first-party facts, opinion, and hypotheticals only.",
+    "queries": [],
+    "retrieved_at": "2026-12-15T13:34:48.555Z"
+  },
+  "sources": [],
+  "allowed_claims": [],
+  "claim_tokens_used": [],
+  "approved_first_party_numbers": {
+    "money": [
+      0.19,
+      4.02,
+      400,
+      500,
+      600,
+      750,
+      1500,
+      2000,
+      5000,
+      10000
+    ],
+    "percents": [
+      15,
+      95
+    ],
+    "counts": [
+      2,
+      12,
+      13,
+      37,
+      74,
+      250,
+      968,
+      1963,
+      72309
+    ],
+    "timelines": [
+      "2–4 weeks",
+      "30 days"
+    ]
+  },
+  "claims": [
+    {
+      "claim": "Service businesses that work across multiple towns need to signal each service area clearly on their website and Google Business Profile to appear in local search results for those towns.",
+      "kind": "opinion"
+    },
+    {
+      "claim": "Listing a fake second address (PO box, co-working space) in a town you serve as a shortcut for local search presence is a practice that can result in listing flags or suspension.",
+      "kind": "opinion"
+    },
+    {
+      "claim": "Thin or copy-pasted service-area pages with only the town name swapped are less effective than they once were and can harm site credibility.",
+      "kind": "opinion"
+    },
+    {
+      "claim": "Inconsistent NAP (name, address, phone) signals across your website, Google Business Profile, and online directories can negatively affect local rankings.",
+      "kind": "opinion"
+    },
+    {
+      "claim": "Asking satisfied customers to mention their town or location in a review can help build geographic search signals over time.",
+      "kind": "opinion"
+    },
+    {
+      "claim": "A service-area business can list the specific towns it covers in its Google Business Profile without claiming a physical address in each town.",
+      "kind": "opinion"
+    },
+    {
+      "claim": "Flemington sits at the center of Hunterdon County and is a natural anchor for businesses serving the surrounding region.",
+      "kind": "opinion"
+    },
+    {
+      "claim": "A contractor who doesn't list service areas on their website or Google Business Profile may show up in their home city but be invisible in neighboring towns they serve.",
+      "kind": "hypothetical"
+    }
+  ],
+  "repairs": [],
+  "internal_links_catalog_note": "Internal URLs in the article must come from the approved catalog of live posts, services, and core pages."
+}
