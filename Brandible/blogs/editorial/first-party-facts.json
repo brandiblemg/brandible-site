@@ -98,7 +98,8 @@
     { "url": "/portfolio/", "label": "Portfolio", "use_when": "Reader needs to see the work." },
     { "url": "/faqs/", "label": "FAQs", "use_when": "The article goes deeper than a FAQ already on the site." },
     { "url": "/flemington-nj/", "label": "Flemington, NJ", "use_when": "Local Hunterdon County posts. The Flemington town page. Link it once when the topic names it." },
-    { "url": "/bridgewater-nj/", "label": "Bridgewater, NJ", "use_when": "Local Somerset County posts. The Bridgewater town page. Link it once when the topic names Bridgewater or Somerset commercial corridors." }
+    { "url": "/bridgewater-nj/", "label": "Bridgewater, NJ", "use_when": "Local Somerset County posts. The Bridgewater town page. Link it once when the topic names Bridgewater or Somerset commercial corridors." },
+    { "url": "/clinton-nj/", "label": "Clinton, NJ", "use_when": "Local Hunterdon County posts. The Clinton town page. Link it once when the topic names Clinton Town, Main Street Clinton, or the Route 173 / I-78 corridor — not Clinton Township alone." }
   ],
   "examples": {
     "doorstep_detailer": {
