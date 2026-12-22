@@ -1,0 +1,21 @@
+{
+  "source_post_path": "Brandible/blogs/posts/2026-12-22-online-advertising-hunterdon-county.md",
+  "slug": "online-advertising-hunterdon-county",
+  "visual_brief": null,
+  "final_generation_prompt": null,
+  "provider": "cursor",
+  "model": "cursor-generate-image",
+  "style_kit": null,
+  "generated_at": "2026-12-22T16:10:00.000Z",
+  "imported_at": "2026-12-22T16:10:17.229Z",
+  "generation_mode": "external",
+  "regeneration_notes": "Manual cover for Topic 23 after draft automation failed. Generated with Cursor image tool to Brandible navy/orange still-life style; ingested via blog:image --input. No Gemini key available in this environment.",
+  "original_source_filename": "online-advertising-hunterdon-county-cover-v2.jpg",
+  "final_dimensions": {
+    "width": 1920,
+    "height": 1200
+  },
+  "final_byte_size": 41064,
+  "final_image_path": "Brandible/assets/blog-images/online-advertising-hunterdon-county.webp",
+  "licensing": "Original AI-generated imagery created for this post, with generation provenance recorded."
+}
