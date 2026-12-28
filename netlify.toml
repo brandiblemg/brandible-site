@@ -165,6 +165,11 @@
   to = "/clinton-nj/"
   status = 301
 
+[[redirects]]
+  from = "/hillsborough-nj"
+  to = "/hillsborough-nj/"
+  status = 301
+
 # OttoRun vanity aliases. Canonical URL stays /services/ai/.
 # Keep these with the other 301s, before the 200 rewrites.
 # Do not add these paths to the sitemap.
@@ -297,6 +302,11 @@
 [[redirects]]
   from = "/clinton-nj/"
   to = "/clinton-nj/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/hillsborough-nj/"
+  to = "/hillsborough-nj/index.html"
   status = 200
 
 [[redirects]]
