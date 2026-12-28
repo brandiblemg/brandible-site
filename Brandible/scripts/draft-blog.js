@@ -695,15 +695,14 @@ async function generateFromTopic(topic, editorial, options) {
         const missingResolutions = assertRevisionResolutions(problems, revised);
         if (missingResolutions.length) {
           console.log(
-            'Revision rejected: missing or invalid resolutions. Keeping the first draft for deterministic repair.'
+            'Revision resolutions were incomplete or used a disallowed action. Keeping the revised draft for validation and deterministic repair.'
           );
           for (const line of missingResolutions) console.log(`  - ${line}`);
-        } else {
-          parsed = revised;
-          tokenized = normalizeGenerated(parsed, topic);
-          article = assembleArticle(tokenized, allowedClaims);
-          problems = validateGeneratedArticle(article, ctx);
         }
+        parsed = revised;
+        tokenized = normalizeGenerated(parsed, topic);
+        article = assembleArticle(tokenized, allowedClaims);
+        problems = validateGeneratedArticle(article, ctx);
       }
     } else {
       console.log('Skipping model revision. Running deterministic repair compiler.');

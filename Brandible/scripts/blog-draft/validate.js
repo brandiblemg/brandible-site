@@ -443,6 +443,7 @@ function packEvidence(sourcePack, articleProduct) {
 function claimProduct(text) {
   if (/local services ads|\blsa\b|ad rankings|cost(?:s)? per lead/i.test(text)) return 'local_services_ads';
   if (/\bgoogle ads\b|\bsearch ads\b/i.test(text)) return 'google_ads';
+  if (/\b(?:facebook|instagram|messenger|meta ads?)\b/i.test(text)) return 'meta';
   if (/business profile|\bgbp\b|local search|local results|google maps/i.test(text)) {
     return 'google_business_profile';
   }
@@ -699,6 +700,17 @@ function checkUnsupportedComparatives(article, sourcePack) {
   return problems;
 }
 
+function citationClaimText(body, link) {
+  const sentence = String((link && link.segment) || '');
+  if (!isCitationOnlyUnit(sentence)) return sentence;
+  const units = segmentMarkdownSentences(body);
+  const index = units.findIndex((unit) => String(unit).includes(sentence) || sentence.includes(String(unit)));
+  if (index > 0 && !isMarkdownHeading(units[index - 1]) && !isCitationOnlyUnit(units[index - 1])) {
+    return `${units[index - 1]} ${sentence}`;
+  }
+  return sentence;
+}
+
 function checkLinkedSentences(body, sourcePack, articleProduct) {
   const problems = [];
   for (const link of extractMarkdownLinks(body)) {
@@ -706,7 +718,7 @@ function checkLinkedSentences(body, sourcePack, articleProduct) {
     const source = (sourcePack.sources || []).find((item) => item.url === link.href);
     if (!source) continue;
     const linkedText = link.label;
-    const sentence = link.segment;
+    const sentence = citationClaimText(body, link);
     const sourceProduct = inferSourceProduct(source);
     const sentenceProduct = claimProduct(sentence) || articleProduct;
     if (sourceProduct === 'local_services_ads' && sentenceProduct === 'google_business_profile') {
@@ -1472,6 +1484,11 @@ function revisionRepairHints(problems) {
   if (hasCode('V8_OUT_OF_SCOPE')) {
     hints.push(
       'V8_OUT_OF_SCOPE: action deleted. Remove the out-of-scope sentences and any sourced_fact that depends on them.'
+    );
+  }
+  if (hasCode('V10_OTHER')) {
+    hints.push(
+      'V10_OTHER: rewrite mechanical issues such as em dashes, meta_title length, meta_description length, excerpt length, banned phrasing, or link catalog problems. Use rewritten_to_evidence or deleted. Do not invent facts to fill a short field.'
     );
   }
   return hints;

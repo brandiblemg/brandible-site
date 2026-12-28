@@ -24,6 +24,8 @@ const APPLY_ORDER = [
   'v9_excerpt',
   'v7_meta_description',
   'clip_excerpt',
+  'clip_meta_title',
+  'clip_meta_description',
   'deleted_segment',
   'drop_sourced_claim',
   'v2_cta',
@@ -274,6 +276,16 @@ function sentenceCaseTitle(value) {
   return title;
 }
 
+function clipMetaTitle(value) {
+  const clean = String(value || '').replace(/\s+/g, ' ').trim();
+  if (clean.length <= 70) return clean;
+  const hardLimit = clean.slice(0, 70);
+  const wordEnd = hardLimit.lastIndexOf(' ');
+  return (wordEnd >= 20 ? hardLimit.slice(0, wordEnd) : hardLimit)
+    .replace(/[,:;\u2013\u2014-]+$/, '')
+    .trim();
+}
+
 function safeExcerptFromTitle(article) {
   const title = sentenceCaseTitle(article && article.title);
   const text = title
@@ -361,6 +373,8 @@ function auditFor(repair) {
     v9_excerpt: 'rewritten_excerpt',
     v7_meta_description: 'rewritten_meta_description',
     clip_excerpt: 'shortened_excerpt',
+    clip_meta_title: 'shortened_meta_title',
+    clip_meta_description: 'rewritten_meta_description',
     deleted_segment: 'deleted_segment'
   };
   return {
@@ -408,6 +422,28 @@ function repairForProblem(article, problem, options) {
       action: 'shortened_excerpt',
       reason: `excerpt exceeded ${MAX_EXCERPT_LENGTH} characters`,
       field: 'excerpt'
+    };
+  }
+  if (code === 'V10_OTHER' && /meta_title should be about 20.+70 characters/i.test(message)) {
+    const metaTitle = String((article && article.meta_title) || '').trim();
+    if (metaTitle.length < 20) {
+      return refuse(`Short meta_title cannot be expanded deterministically: ${message}`);
+    }
+    return {
+      type: 'clip_meta_title',
+      code,
+      action: 'shortened_meta_title',
+      reason: 'meta_title exceeded 70 characters',
+      field: 'meta_title'
+    };
+  }
+  if (code === 'V10_OTHER' && /meta_description should be about 80.+170 characters/i.test(message)) {
+    return {
+      type: 'clip_meta_description',
+      code,
+      action: 'rewritten_meta_description',
+      reason: 'meta_description length is outside 80–170 characters',
+      field: 'meta_description'
     };
   }
   if (code === 'V10_OTHER' && /Paragraph has \d+ external source citations/i.test(message)) {
@@ -537,6 +573,25 @@ function repairForProblem(article, problem, options) {
     return refuse(message);
   }
 
+  if (code === 'V3_SOURCE_ENTAILMENT' && /Citation product mismatch/i.test(message)) {
+    const href = extractExternalHref(message);
+    const units = segmentMarkdownSentences(body);
+    let sentence = href
+      ? findSentenceInBody(body, (item) => String(item).includes(href))
+      : quotedFromMessage(message)
+        ? findRepairSpan(body, quotedFromMessage(message))
+        : null;
+    if (href && sentence && /^\s*\[[^\]]+\]\(https?:\/\/[^)]+\)\s*$/.test(sentence)) {
+      const index = units.findIndex((item) => String(item).includes(href));
+      if (index > 0 && !isMarkdownHeading(units[index - 1])) {
+        sentence = `${units[index - 1]} ${sentence}`.trim();
+        if (!body.includes(sentence)) sentence = units[index - 1];
+      }
+    }
+    if (!sentence) return refuse(message);
+    return deletionRepair('v3_body', problem, sentence, 'citation product mismatch');
+  }
+
   if (code === 'V3_SOURCE_ENTAILMENT') {
     const quoted = quotedFromMessage(message);
     const tokenId = extractAcId(message);
@@ -607,7 +662,11 @@ function repairForProblem(article, problem, options) {
     /source-only citation|adjacent source-only|immediately restated|giant evidence anchor/i.test(message)
   ) {
     const quoted = quotedFromMessage(message);
-    const sentence = quoted ? findShortestSegmentContaining(body, quoted) : null;
+    let sentence = quoted ? findShortestSegmentContaining(body, quoted) : null;
+    if (quoted && /^source$/i.test(quoted)) {
+      sentence =
+        findSentenceInBody(body, (item) => /^\s*\[Source\]\(https?:\/\/[^)]+\)\s*$/i.test(item)) || sentence;
+    }
     if (!sentence) return refuse(message);
     return deletionRepair('v7_body', problem, sentence, 'citation quality');
   }
@@ -760,6 +819,24 @@ function applySafetyFallback(article, problems, options) {
       audit.push(auditFor(repair));
       continue;
     }
+    if (repair.type === 'clip_meta_title') {
+      const clipped = clipMetaTitle(next.meta_title);
+      next = { ...next, meta_title: clipped };
+      applied.push('clip_meta_title');
+      audit.push(auditFor(repair));
+      continue;
+    }
+    if (repair.type === 'clip_meta_description') {
+      let meta = String(next.meta_description || '').trim();
+      if (meta.length > 170) meta = clipFrontmatterText(meta, 170);
+      if (meta.length < 80 || meta === String(next.excerpt || '').trim()) {
+        meta = safeMetaDescription();
+      }
+      next = { ...next, meta_description: meta };
+      applied.push('clip_meta_description');
+      audit.push(auditFor(repair));
+      continue;
+    }
     if (repair.type === 'em_dash') {
       next = applyEmDashRepair(next);
       applied.push('em_dash');
@@ -791,9 +868,13 @@ function applySafetyFallback(article, problems, options) {
       continue;
     }
     if (repair.type === 'v5_attribute') {
-      if (bodyHasText(next, repair.sentence) && repair.price && !/Brandible/i.test(repair.sentence)) {
-        const labeled = repair.sentence.replace(repair.price, `Brandible's ${repair.price}`);
-        next = { ...next, body: String(next.body).replace(repair.sentence, labeled) };
+      if (bodyHasText(next, repair.sentence) && repair.price) {
+        const priceIndex = repair.sentence.indexOf(repair.price);
+        const before = priceIndex >= 0 ? repair.sentence.slice(Math.max(0, priceIndex - 40), priceIndex) : '';
+        if (!/Brandible|PEAC/i.test(before)) {
+          const labeled = repair.sentence.replace(repair.price, `Brandible's ${repair.price}`);
+          next = { ...next, body: String(next.body).replace(repair.sentence, labeled) };
+        }
       }
       applied.push('v5_attribute');
       audit.push(auditFor(repair));

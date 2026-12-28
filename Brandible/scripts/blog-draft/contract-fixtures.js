@@ -38,6 +38,15 @@ const {
   validateToolInput,
   completeAnthropicStructured
 } = require('./anthropic-structured');
+const {
+  topicNeedsResearch,
+  topicProductScope,
+  topicAllowedProducts,
+  productsCompatible,
+  sourceFitsTopic
+} = require('./research');
+const { parseQueueTopics, findTopic } = require('./queue');
+const { occupiedTopicIdsFromCms, titlesMatchTopic, eligibleTopics } = require('../blog-automation');
 
 const EDITORIAL_DIR = path.resolve(__dirname, '../../blogs/editorial');
 
@@ -3853,6 +3862,223 @@ async function run() {
       !String(mixedApplied.article.title).includes('\u2014') &&
       String(mixedApplied.article.title).includes(','),
     JSON.stringify({ applied: mixedApplied.applied, title: mixedApplied.article.title, reason: mixedApplied.reason })
+  );
+
+  const queueTopics = parseQueueTopics(fs.readFileSync(path.join(EDITORIAL_DIR, 'topic-queue.md'), 'utf8'));
+  const topic22 = findTopic(queueTopics, '22');
+  const topic23 = findTopic(queueTopics, '23');
+  const occupiedIds = occupiedTopicIdsFromCms(queueTopics);
+  const cmsEligible = eligibleTopics(queueTopics, { ids: occupiedIds, reasons: new Map() });
+  assert('topic 22 is not occupied by the Dec 8 Hunterdon marketing post', !occupiedIds.has('22'));
+  assert('published topic 21 remains occupied', occupiedIds.has('21'));
+  assert('published topic 23 remains occupied', occupiedIds.has('23'));
+  assert(
+    'CMS occupancy selects topic 22 as the next eligible high-priority topic',
+    cmsEligible[0] && cmsEligible[0].id === '22',
+    cmsEligible.slice(0, 3).map((item) => item.id).join(',')
+  );
+  assert(
+    'fuzzy title match still recognizes topic 21 on its own post',
+    titlesMatchTopic(
+      findTopic(queueTopics, '21'),
+      'Online Marketing in Hunterdon County: Where a Small Business Should Start',
+      'online-marketing-hunterdon-county'
+    )
+  );
+  assert('topic 22 does not require outside research', topicNeedsResearch(topic22) === false);
+  assert('topic 23 requires outside research', topicNeedsResearch(topic23) === true);
+  assert('topic 23 product scope is paid_ads', topicProductScope(topic23) === 'paid_ads');
+  assert(
+    'topic 23 allows Google Ads, Search, and Meta sources',
+    JSON.stringify(topicAllowedProducts(topic23)) === JSON.stringify(['google_ads', 'google_search', 'meta'])
+  );
+  assert(
+    'Meta source fits the paid advertising topic',
+    sourceFitsTopic(
+      { url: 'https://www.facebook.com/business/help/430291176997542', product: 'meta' },
+      topic23
+    )
+  );
+  assert(
+    'GBP source does not fit the paid advertising topic',
+    !sourceFitsTopic(
+      { url: 'https://support.google.com/business/answer/7091', product: 'google_business_profile' },
+      topic23
+    )
+  );
+  assert('paid_ads is compatible with a Meta source', productsCompatible('paid_ads', 'meta'));
+  assert('google_ads is not compatible with a Meta source', !productsCompatible('google_ads', 'meta'));
+
+  const metaUrl = 'https://www.facebook.com/business/help/430291176997542';
+  const paidAdsPack = {
+    needed: true,
+    sources: [
+      ...adsPack().sources,
+      {
+        id: 'S2',
+        url: metaUrl,
+        title: 'About the delivery system: ad auctions',
+        product: 'meta',
+        excerpt: 'Meta ads compete in an auction. The auction helps determine which ads people see.'
+      }
+    ]
+  };
+  const facebookArticle = {
+    ...baseFields(),
+    title: topic23.title,
+    slug: 'online-advertising-hunterdon-county',
+    meta_title: 'When paying for clicks makes sense',
+    category: 'Marketing',
+    body: [
+      '## Paid social',
+      '',
+      `Facebook ads can put a local offer in front of people who already know the business. [Source](${metaUrl})`,
+      '',
+      'If tracking is already in place, you may not need Brandible. If it is not, Brandible can set it up.'
+    ].join('\n'),
+    claims: [],
+    cta: {
+      names_brandible: true,
+      fit_case: 'If it is not, Brandible can set it up.',
+      walk_away_case: 'If tracking is already in place, you may not need Brandible.'
+    }
+  };
+  const facebookProblems = validateGeneratedArticle(facebookArticle, {
+    ...ctx(paidAdsPack, []),
+    topic: topic23
+  });
+  assert(
+    'topic 23 can cite a Meta source for a Facebook ads sentence',
+    !facebookProblems.some((item) => /Citation product mismatch/i.test(item.message || item)),
+    facebookProblems.map((item) => `${item.id || item.code}: ${item.message || item}`).join(' | ')
+  );
+
+  const crossedArticle = {
+    ...tokenArticle,
+    body: `${tokenArticle.body.trim()}\n\n${OPERATIONAL_PADDING}\n\nGoogle Ads shows ads through an auction. [Source](${metaUrl})\n`
+  };
+  const crossedProblems = validateGeneratedArticle(crossedArticle, {
+    ...ctx(paidAdsPack, adsAllowed),
+    topic: topic23
+  });
+  const mismatchProblems = crossedProblems.filter((item) => /Citation product mismatch/i.test(item.message || ''));
+  assert(
+    'topic 23 still rejects a Meta citation on a Google Ads sentence',
+    mismatchProblems.length >= 1,
+    crossedProblems.map((item) => `${item.id}: ${item.message}`).join(' | ')
+  );
+  const mismatchCompiled = compileRepairs(crossedArticle, mismatchProblems, { allowedClaims: adsAllowed });
+  assert(
+    'citation product mismatch compiles to a body deletion',
+    mismatchCompiled.refused === false && mismatchCompiled.repairs.some((item) => item.type === 'v3_body'),
+    JSON.stringify(mismatchCompiled)
+  );
+  const mismatchApplied = runDeterministicRepairsToFixedPoint({
+    article: crossedArticle,
+    ctx: {
+      ...ctx(paidAdsPack, adsAllowed),
+      topic: topic23
+    },
+    allowedClaims: adsAllowed,
+    catalog
+  });
+  assert(
+    'citation product mismatch repair removes the crossed Meta citation',
+    mismatchApplied.refused === false &&
+      !String(mismatchApplied.article.body).includes(metaUrl) &&
+      !/Google Ads shows ads through an auction/.test(mismatchApplied.article.body),
+    JSON.stringify({
+      applied: mismatchApplied.applied,
+      body: mismatchApplied.article.body,
+      reason: mismatchApplied.reason,
+      problems: mismatchApplied.problems
+    })
+  );
+
+  const longMetaTitle = 'Online Advertising in Hunterdon County: When Paying for Clicks Makes Sense';
+  const longMetaArticle = { ...tokenArticle, meta_title: longMetaTitle };
+  const longMetaProblems = validateGeneratedArticle(longMetaArticle, ctx(adsPack(), adsAllowed)).filter((item) =>
+    /meta_title should be about 20.+70 characters/i.test(item.message)
+  );
+  assert(
+    'validator still flags a meta_title longer than 70 characters',
+    longMetaTitle.length > 70 && longMetaProblems.length === 1,
+    JSON.stringify({ length: longMetaTitle.length, problems: longMetaProblems })
+  );
+  const clippedMeta = applySafetyFallback(longMetaArticle, longMetaProblems);
+  assert(
+    'meta_title length repair shortens the field into the 20–70 range',
+    clippedMeta.refused === false &&
+      clippedMeta.applied.includes('clip_meta_title') &&
+      String(clippedMeta.article.meta_title).length >= 20 &&
+      String(clippedMeta.article.meta_title).length <= 70,
+    JSON.stringify({
+      applied: clippedMeta.applied,
+      meta_title: clippedMeta.article.meta_title,
+      length: String(clippedMeta.article.meta_title || '').length,
+      reason: clippedMeta.reason
+    })
+  );
+  const clippedMetaProblems = validateGeneratedArticle(clippedMeta.article, ctx(adsPack(), adsAllowed));
+  assert(
+    'clipped meta_title passes the original length check',
+    !clippedMetaProblems.some((item) => /meta_title should be about/i.test(item.message)),
+    clippedMetaProblems.map((item) => `${item.id}: ${item.message}`).join(' | ')
+  );
+
+  const laterBrandiblePrice = {
+    ...unlabeled,
+    body: unlabeled.body.replace(
+      'Website projects typically start at $2,000 for a custom build.',
+      'Website projects typically start at $2,000 for a custom build, separate from Brandible management.'
+    )
+  };
+  const laterBrandibleProblems = validateGeneratedArticle(laterBrandiblePrice, ctx({ needed: false, sources: [] }, []));
+  const laterV5 = laterBrandibleProblems.filter((item) => item.code === 'V5_UNLABELED_FIRST_PARTY');
+  assert(
+    'V5 still flags an approved price when Brandible appears only after the figure',
+    laterV5.length >= 1,
+    laterBrandibleProblems.map((item) => `${item.id}: ${item.message}`).join(' | ')
+  );
+  const labeledLater = applySafetyFallback(laterBrandiblePrice, laterV5);
+  assert(
+    'V5 repair labels the price even when the sentence already mentions Brandible later',
+    labeledLater.refused === false &&
+      labeledLater.applied.includes('v5_attribute') &&
+      /Brandible's \$2,000/.test(labeledLater.article.body),
+    JSON.stringify({ applied: labeledLater.applied, body: labeledLater.article.body, reason: labeledLater.reason })
+  );
+  const labeledLaterProblems = validateGeneratedArticle(labeledLater.article, ctx({ needed: false, sources: [] }, []));
+  assert(
+    'labeled later-Brandible price passes V5',
+    !hasCode(labeledLaterProblems, 'V5_UNLABELED_FIRST_PARTY'),
+    labeledLaterProblems.map((item) => `${item.id}: ${item.message}`).join(' | ')
+  );
+
+  const sourceOnlyArticle = {
+    ...tokenArticle,
+    body: `${tokenArticle.body.trim()}\n\n[Source](${adsClaim.url})\n`
+  };
+  const sourceOnlyProblem = {
+    code: 'V7_CLAIM_LEDGER',
+    message:
+      'Approved claim AC1 is a source-only citation missing Brandible claim wording: “Source” Write a concise Brandible sentence the evidence supports, then the {{AC1}} token.'
+  };
+  const sourceOnlyCompiled = compileRepairs(sourceOnlyArticle, [sourceOnlyProblem], { allowedClaims: adsAllowed });
+  assert(
+    'source-only Source citation compiles to a deletion',
+    sourceOnlyCompiled.refused === false && sourceOnlyCompiled.repairs.some((item) => item.type === 'v7_body'),
+    JSON.stringify(sourceOnlyCompiled)
+  );
+
+  const emDashV10 = stampProblems([{ code: 'V10_OTHER', message: 'Contains an em dash.' }]);
+  const badEmDashAction = assertRevisionResolutions(emDashV10, {
+    resolutions: [{ failure_id: emDashV10[0].id, action: 'normalized_em_dash', resulting_sentence: 'rewritten' }]
+  });
+  assert(
+    'revision audit still rejects a disallowed V10 em dash action',
+    badEmDashAction.length >= 1,
+    badEmDashAction.join(' | ')
   );
 
   if (failed) {
