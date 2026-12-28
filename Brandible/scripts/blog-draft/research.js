@@ -55,11 +55,21 @@ function isPaidVsOrganicTopic(topic) {
   return /google ads vs seo|ads vs seo|paid (?:search )?vs (?:organic )?seo/.test(title);
 }
 
+function isPaidAdvertisingTopic(topic) {
+  if (isPaidVsOrganicTopic(topic)) return false;
+  const title = ownedQuestion(topic).toLowerCase();
+  const blob = `${topic.title || ''} ${topic.service || ''} ${topic.type || ''} ${topic.detail || ''}`.toLowerCase();
+  return /online advertising|internet advertising|paying for clicks|paid clicks|search engine marketing/.test(
+    `${title} ${blob}`
+  );
+}
+
 function topicProductScope(topic) {
   const title = ownedQuestion(topic).toLowerCase();
   const blob = `${topic.title || ''} ${topic.service || ''} ${topic.type || ''} ${topic.detail || ''}`.toLowerCase();
   if (/local services ads|\blsa\b/.test(title)) return 'local_services_ads';
   if (isPaidVsOrganicTopic(topic) || /google ads|\bppc\b|paid search/.test(title)) return 'google_ads';
+  if (isPaidAdvertisingTopic(topic)) return 'paid_ads';
   if (/business profile|\bgbp\b/.test(title)) return 'google_business_profile';
   if (/facebook|instagram/.test(title)) return 'meta';
   if (/local services ads|\blsa\b/.test(blob)) return 'local_services_ads';
@@ -75,6 +85,9 @@ function topicProductScope(topic) {
 }
 
 function topicAllowedProducts(topic) {
+  if (isPaidAdvertisingTopic(topic) || topicProductScope(topic) === 'paid_ads') {
+    return ['google_ads', 'google_search', 'meta'];
+  }
   if (isPaidVsOrganicTopic(topic) || topicProductScope(topic) === 'google_ads') {
     return ['google_ads', 'google_search'];
   }
@@ -119,6 +132,9 @@ function productsCompatible(articleProduct, sourceProduct) {
     (articleProduct === 'google_search' && sourceProduct === 'google_ads')
   ) {
     return true;
+  }
+  if (articleProduct === 'paid_ads') {
+    return sourceProduct === 'google_ads' || sourceProduct === 'google_search' || sourceProduct === 'meta';
   }
   return false;
 }
@@ -277,6 +293,18 @@ async function anthropicMessages({ apiKey, model, messages, tools, maxTokens }) 
 
 function researchSearchPlan(topic, topicProduct) {
   const question = ownedQuestion(topic) || 'the selected topic';
+  if (topicProduct === 'paid_ads') {
+    return [
+      `Owned question: ${question}`,
+      'Search plan (use the 3 searches for these jobs):',
+      '1. Official Google Ads docs: how Search ads are selected and ranked (Ad Rank / auction), and that ads stop showing when spend stops.',
+      '2. Official Meta/Facebook ads docs: how the Meta ad auction works. Do not use a Meta page as evidence for a Google Ads claim, or a Google Ads page as evidence for a Meta claim.',
+      '3. Current paid-ad feature state: conversion tracking and when paid clicks are useful. Skip deprecated or replaced workflows.',
+      '',
+      'Do not fetch Google Business Profile category, services, photos, hours, Q&A, or Local Services Ads pages unless the owned question is about those products.',
+      'A page can be official and still be the wrong product. Do not add a source just because it is related to local marketing.'
+    ].join('\n');
+  }
   if (isPaidVsOrganicTopic(topic) || topicProduct === 'google_ads') {
     return [
       `Owned question: ${question}`,
@@ -500,9 +528,11 @@ module.exports = {
   topicNeedsResearch,
   topicProductScope,
   topicAllowedProducts,
+  isPaidAdvertisingTopic,
   ownedQuestion,
   inferSourceProduct,
   productsCompatible,
+  sourceFitsTopic,
   sourceEvidenceText,
   findSource,
   buildSourcePack,

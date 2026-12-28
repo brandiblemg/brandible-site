@@ -197,8 +197,28 @@ function postFiles() {
   return fs.readdirSync(POSTS_DIR).filter((name) => name.endsWith('.md'));
 }
 
+function sidecarTopicIdsByPost() {
+  const byPost = new Map();
+  if (!fs.existsSync(RESEARCH_DIR)) return byPost;
+  for (const name of fs.readdirSync(RESEARCH_DIR).filter((file) => file.endsWith('.json'))) {
+    try {
+      const record = JSON.parse(fs.readFileSync(path.join(RESEARCH_DIR, name), 'utf8'));
+      if (!record.topic_id) continue;
+      const topicId = padTopicId(record.topic_id);
+      if (record.post) byPost.set(String(record.post), topicId);
+    } catch {
+      // ignore unreadable sidecars
+    }
+  }
+  return byPost;
+}
+
 function occupiedTopicIdsFromCms(topics) {
   const occupied = new Set();
+  const sidecarTopics = sidecarTopicIdsByPost();
+  for (const topicId of sidecarTopics.values()) {
+    occupied.add(topicId);
+  }
   if (fs.existsSync(RESEARCH_DIR)) {
     for (const name of fs.readdirSync(RESEARCH_DIR).filter((file) => file.endsWith('.json'))) {
       try {
@@ -210,6 +230,7 @@ function occupiedTopicIdsFromCms(topics) {
     }
   }
   for (const name of postFiles()) {
+    if (sidecarTopics.has(name)) continue;
     const filePath = path.join(POSTS_DIR, name);
     const frontmatter = parseFrontmatter(fs.readFileSync(filePath, 'utf8'));
     const fileSlug = filenameSlug(name);
@@ -595,4 +616,13 @@ function main() {
   writeStepSummary(`Prepared draft topic ${topic.id}: ${postRel}`);
 }
 
-main();
+if (require.main === module) {
+  main();
+}
+
+module.exports = {
+  titlesMatchTopic,
+  occupiedTopicIdsFromCms,
+  eligibleTopics,
+  occupancy
+};
