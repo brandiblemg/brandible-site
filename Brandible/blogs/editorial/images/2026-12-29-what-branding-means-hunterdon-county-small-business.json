@@ -1,0 +1,37 @@
+{
+  "source_post_path": "Brandible/blogs/posts/2026-12-29-what-branding-means-hunterdon-county-small-business.md",
+  "slug": "what-branding-means-hunterdon-county-small-business",
+  "visual_brief": {
+    "thesis": "Branding is the illuminated, structured visual exterior that makes a business's hidden internal quality immediately clear to a stranger.",
+    "subject": "A single sculpted block resting on a dark workbench, transitioning seamlessly from a rough, unpolished matte block on the left into a precise, illuminated geometric architectural facade on the right.",
+    "composition": "Single centered subject on a horizontal surface, surrounded by ample negative space. Medium depth of field, focused tightly on the structural transition of the object.",
+    "mood": "Quiet, tactile, editorial, atmospheric.",
+    "avoid": [
+      "text",
+      "letters",
+      "logos",
+      "Brandible logo",
+      "people",
+      "hands",
+      "fake UI",
+      "split screen infographic",
+      "stock photo elements",
+      "handshake"
+    ],
+    "color_notes": "Deep navy background field (#0A1633, #060D1F). Radiant orange light (#F97316) glowing from within the sculpted structure. Subtle electric blue (#2563EB) structural edge highlights. Cool soft light (#F5F7FA) across the matte tabletop.",
+    "center_safe": "Keep the central sculptural object strictly within the middle 70% of the horizontal and vertical frame to prevent clipping during 16:10 cropping."
+  },
+  "final_generation_prompt": "Create one original Brandible blog featured image.\nQuiet tactile still-life. Slightly 3D physical objects. Matte materials. Soft directional light.\nNavy field (#0A1633 / #060D1F) with orange accent (#F97316). Electric blue only sparingly.\nNo typography. No logos. No fake UI. No stock photography tropes.\nGenerate as a 2K 16:9 landscape. Important subject stays in the center 70% horizontally and vertically, with breathing room on every edge, because the image will later be cropped to 16:10.\nThesis: Branding is the illuminated, structured visual exterior that makes a business's hidden internal quality immediately clear to a stranger.\nSubject: A single sculpted block resting on a dark workbench, transitioning seamlessly from a rough, unpolished matte block on the left into a precise, illuminated geometric architectural facade on the right.\nComposition: Single centered subject on a horizontal surface, surrounded by ample negative space. Medium depth of field, focused tightly on the structural transition of the object.\nMood: Quiet, tactile, editorial, atmospheric.\nColor: Deep navy background field (#0A1633, #060D1F). Radiant orange light (#F97316) glowing from within the sculpted structure. Subtle electric blue (#2563EB) structural edge highlights. Cool soft light (#F5F7FA) across the matte tabletop.\nCenter-safe: Keep the central sculptural object strictly within the middle 70% of the horizontal and vertical frame to prevent clipping during 16:10 cropping.\nDo not appear:\n- readable text, headlines, captions, watermarks, or typography\n- Brandible logo, wordmark, or letter B\n- fake Google, Meta, Ads, or Search UI and readable screenshots\n- generic corporate stock: handshakes, laptops on white desks, smiling teams\n- cyberpunk, cartoon, or glossy AI-glass people\n- text\n- letters\n- logos\n- Brandible logo\n- people\n- hands\n- fake UI\n- split screen infographic\n- stock photo elements\n- handshake\nOutput the image only. Do not render words in the picture.",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-image",
+  "generated_at": "2026-12-29T11:24:13.593Z",
+  "generation_mode": "new",
+  "regeneration_notes": null,
+  "final_dimensions": {
+    "width": 1920,
+    "height": 1200
+  },
+  "final_byte_size": 103546,
+  "final_image_path": "Brandible/assets/blog-images/what-branding-means-hunterdon-county-small-business.webp",
+  "licensing": "Original AI-generated imagery created under the provider's API terms, with generation provenance recorded."
+}
