@@ -1,5 +1,5 @@
 ---
-draft: true
+draft: false
 title: "What Branding Actually Means for a Hunterdon County Small Business"
 slug: "what-branding-means-hunterdon-county-small-business"
 date: 2026-12-29T11:23:46.261Z
@@ -9,7 +9,7 @@ meta_description: "Branding is more than a logo. Here's what a brand system actu
 excerpt: "If customers already know your name, why does branding matter? Because what regulars know and what a stranger can see are two different things. Here's what a brand system actually does for a local business."
 category: "Business Tips"
 featured_image: /assets/blog-images/what-branding-means-hunterdon-county-small-business.webp
-featured_image_alt: "A single sculpted block resting on a dark workbench."
+featured_image_alt: "A rough gray stone on a dark table transitions into a blue-framed facade with glowing orange windows."
 ---
 
 You've built something real. Customers come back. They refer friends. The phone rings without ads.
