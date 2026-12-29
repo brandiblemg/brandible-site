@@ -3869,12 +3869,12 @@ async function run() {
   const topic23 = findTopic(queueTopics, '23');
   const occupiedIds = occupiedTopicIdsFromCms(queueTopics);
   const cmsEligible = eligibleTopics(queueTopics, { ids: occupiedIds, reasons: new Map() });
-  assert('topic 22 is not occupied by the Dec 8 Hunterdon marketing post', !occupiedIds.has('22'));
+  assert('published topic 22 remains occupied', occupiedIds.has('22'));
   assert('published topic 21 remains occupied', occupiedIds.has('21'));
   assert('published topic 23 remains occupied', occupiedIds.has('23'));
   assert(
-    'CMS occupancy selects topic 22 as the next eligible high-priority topic',
-    cmsEligible[0] && cmsEligible[0].id === '22',
+    'CMS occupancy selects topic 25 as the next eligible high-priority topic',
+    cmsEligible[0] && cmsEligible[0].id === '25',
     cmsEligible.slice(0, 3).map((item) => item.id).join(',')
   );
   assert(

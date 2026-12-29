@@ -1,0 +1,79 @@
+{
+  "post": "2026-12-29-what-branding-means-hunterdon-county-small-business.md",
+  "topic_id": "22",
+  "generated_at": "2026-12-29T11:23:46.262Z",
+  "facts_last_verified": "2026-12-01",
+  "research": {
+    "needed": false,
+    "skipped_reason": "Topic does not require outside facts. Use first-party facts, opinion, and hypotheticals only.",
+    "queries": [],
+    "retrieved_at": "2026-12-29T11:22:24.893Z"
+  },
+  "sources": [],
+  "allowed_claims": [],
+  "claim_tokens_used": [],
+  "approved_first_party_numbers": {
+    "money": [
+      0.19,
+      4.02,
+      400,
+      500,
+      600,
+      750,
+      1500,
+      2000,
+      5000,
+      10000
+    ],
+    "percents": [
+      15,
+      95
+    ],
+    "counts": [
+      2,
+      12,
+      13,
+      37,
+      74,
+      250,
+      968,
+      1963,
+      72309
+    ],
+    "timelines": [
+      "2–4 weeks",
+      "30 days"
+    ]
+  },
+  "claims": [
+    {
+      "claim": "Brandible's branding and identity service covers logo design, color and type systems, voice and tone guidelines, and a brand style guide, with a typical range of $1,500 to $5,000+ depending on scope.",
+      "kind": "first_party"
+    },
+    {
+      "claim": "A brand system built from an established business's existing reputation makes the business legible to strangers who haven't had the chance to build trust through direct experience.",
+      "kind": "opinion"
+    },
+    {
+      "claim": "Inconsistent visual identity across platforms — different logos, shifting colors, copy that sounds nothing like the in-person experience — introduces doubt before a conversation starts.",
+      "kind": "opinion"
+    },
+    {
+      "claim": "A referral is a warm lead, not a guaranteed sale; the lead still checks the business's website, social pages, and other online presence before deciding.",
+      "kind": "hypothetical"
+    },
+    {
+      "claim": "If a stranger looked at a business's website, most recent Instagram post, Facebook cover photo, and Google Business Profile at the same time and they don't look like the same business, that inconsistency is worth addressing.",
+      "kind": "opinion"
+    }
+  ],
+  "repairs": [
+    {
+      "round": 1,
+      "code": "V10_OTHER",
+      "action": "normalized_em_dash",
+      "reason": "em dash"
+    }
+  ],
+  "internal_links_catalog_note": "Internal URLs in the article must come from the approved catalog of live posts, services, and core pages."
+}
